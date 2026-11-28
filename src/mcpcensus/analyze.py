@@ -41,13 +41,23 @@ def _pct(a, b):
     return round(100.0 * a / b, 1) if b else 0.0
 
 
+def _lines(path: Path) -> list[str]:
+    """Read a .jsonl file, or its .jsonl.gz version if only that exists."""
+    if path.exists():
+        return path.read_text().splitlines()
+    import gzip
+
+    with gzip.open(str(path) + ".gz", "rt") as f:
+        return f.read().splitlines()
+
+
 def load(out: Path):
     raw = out / "raw"
-    servers = [json.loads(x) for x in (raw / "servers.jsonl").read_text().splitlines() if x.strip()]
+    servers = [json.loads(x) for x in _lines(raw / "servers.jsonl") if x.strip()]
     from .extract import _plausible_name
 
     tools = defaultdict(list)
-    for x in (raw / "tools.jsonl").read_text().splitlines():
+    for x in _lines(raw / "tools.jsonl"):
         if x.strip():
             t = json.loads(x)
             hc = HAND_CORRECTIONS.get(t["server_id"])
@@ -73,8 +83,8 @@ def load(out: Path):
         s["max_tool_tokens"] = max(per) if per else 0
         s["unresolved_tools"] = sum(1 for t in ts if t.get("_unresolved"))
     servers = [s for s in servers if s["tools"] > 0]
-    repos = [json.loads(x) for x in (raw / "repos.jsonl").read_text().splitlines() if x.strip()]
-    pop = json.loads((raw / "population.json").read_text())
+    repos = [json.loads(x) for x in _lines(raw / "repos.jsonl") if x.strip()]
+    pop = json.loads("\n".join(_lines(raw / "population.json")))
     return servers, tools, repos, pop
 
 

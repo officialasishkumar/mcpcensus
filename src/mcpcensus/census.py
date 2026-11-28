@@ -15,7 +15,8 @@ from . import lint, population, tokens
 from .extract import clean_tool, detect_sdks, extract_dir, group_servers
 from .github import GitHub, log
 
-LARGE_REPO_KB = 20_000  # above this, fetch only paths containing 'mcp'
+LARGE_REPO_KB = 20_000  # above this, look at the snapshot size first
+MAX_SNAPSHOT_BYTES = 150_000_000  # larger snapshots: fetch only paths containing "mcp"
 
 
 def write_population(rows: list[dict], path: Path):
@@ -63,6 +64,11 @@ def run(cache: Path, out: Path, min_stars: int = 100, registry_min_stars: int = 
     raw = out / "raw"
     raw.mkdir(exist_ok=True)
     pop_file = raw / "population.json"
+    gz = raw / "population.json.gz"
+    if not pop_file.exists() and gz.exists() and not refresh_population:
+        import gzip
+
+        pop_file.write_bytes(gzip.decompress(gz.read_bytes()))
     if pop_file.exists() and not refresh_population:
         pop = json.loads(pop_file.read_text())
     else:
@@ -86,8 +92,15 @@ def run(cache: Path, out: Path, min_stars: int = 100, registry_min_stars: int = 
         o, n = r["repo"].split("/", 1)
         try:
             if (r.get("disk_kb") or 0) > LARGE_REPO_KB:
-                r["fetch_mode"] = "mcp-paths"
-                d = gh.fetch_mcp_paths(o, n, r["sha"], cache / "src")
+                # disk usage includes history; decide on the size of the snapshot itself
+                tree = gh.get(f"/repos/{o}/{n}/git/trees/{r['sha']}", {"recursive": "1"})
+                size = sum(e.get("size", 0) for e in tree.get("tree", []) if e.get("type") == "blob")
+                if tree.get("truncated") or size > MAX_SNAPSHOT_BYTES or "tree" not in tree:
+                    r["fetch_mode"] = "mcp-paths"
+                    d = gh.fetch_mcp_paths(o, n, r["sha"], cache / "src")
+                else:
+                    r["fetch_mode"] = "tarball-large"
+                    d = gh.fetch_source(o, n, r["sha"], cache / "src")
             else:
                 r["fetch_mode"] = "tarball"
                 d = gh.fetch_source(o, n, r["sha"], cache / "src")
