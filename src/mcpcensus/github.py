@@ -208,10 +208,20 @@ class GitHub:
 
         def get_raw(path):
             url = f"https://raw.githubusercontent.com/{owner}/{repo}/{sha}/" + urllib.parse.quote(path)
-            try:
-                with self._open(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
-                    data = r.read(KEEP_MAX_BYTES + 1)
-            except Exception:  # noqa: BLE001 - a missing file is not fatal
+            data = None
+            for attempt in range(2):
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=20) as r:
+                        data = r.read(KEEP_MAX_BYTES + 1)
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code == 404:
+                        return
+                    time.sleep(3)
+                except Exception:  # noqa: BLE001 - stalled connection; retry once
+                    time.sleep(3)
+            if data is None:
+                failed.append(path)
                 return
             out = tmp.joinpath(*PurePosixPath(path).parts)
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -219,9 +229,11 @@ class GitHub:
 
         from concurrent.futures import ThreadPoolExecutor
 
-        with ThreadPoolExecutor(max_workers=6) as pool:
+        failed: list = []
+        with ThreadPoolExecutor(max_workers=3) as pool:
             list(pool.map(get_raw, chosen))
-        (tmp / ".mcpcensus-complete").write_text(json.dumps({"owner": owner, "repo": repo, "sha": sha, "files": len(chosen), "mode": "mcp-paths"}))
+        (tmp / ".mcpcensus-complete").write_text(json.dumps({"owner": owner, "repo": repo, "sha": sha, "files": len(chosen),
+                                                             "failed": len(failed), "mode": "mcp-paths"}))
         shutil.rmtree(dest, ignore_errors=True)
         tmp.rename(dest)
         return dest
