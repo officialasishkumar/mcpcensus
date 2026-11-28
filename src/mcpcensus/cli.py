@@ -95,7 +95,7 @@ def cmd_census(a) -> int:
         from . import census
 
         census.run(Path(a.cache), Path(a.out), min_stars=a.min_stars, registry_min_stars=a.registry_min_stars,
-                   limit=a.limit, workers=a.workers, refresh_population=a.refresh)
+                   limit=a.limit, workers=a.workers, refresh_population=a.refresh, measure_min_stars=a.measure_min_stars)
     elif a.action == "analyze":
         from . import analyze
 
@@ -139,6 +139,8 @@ def main(argv=None) -> int:
     pc.add_argument("--min-stars", type=int, default=100)
     pc.add_argument("--registry-min-stars", type=int, default=10)
     pc.add_argument("--limit", type=int)
+    pc.add_argument("--measure-min-stars", type=int, default=100,
+                    help="measure repositories with at least this many stars, plus every vendor repository")
     pc.add_argument("--workers", type=int, default=2)
     pc.add_argument("--refresh", action="store_true", help="rebuild the population from the network")
     pc.set_defaults(fn=cmd_census)

@@ -57,7 +57,7 @@ def server_record(repo: dict, pkg: dict, ex: dict) -> dict:
 
 
 def run(cache: Path, out: Path, min_stars: int = 100, registry_min_stars: int = 10, limit: int | None = None,
-        workers: int = 2, refresh_population: bool = False):
+        workers: int = 2, refresh_population: bool = False, measure_min_stars: int = 100):
     gh = GitHub(cache)
     out.mkdir(parents=True, exist_ok=True)
     raw = out / "raw"
@@ -69,7 +69,7 @@ def run(cache: Path, out: Path, min_stars: int = 100, registry_min_stars: int = 
         pop = population.build(gh, raw, min_stars=min_stars, registry_min_stars=registry_min_stars, use_cache=not refresh_population)
         pop_file.write_text(json.dumps(pop, indent=0))
     write_population(pop, out / "population.csv")
-    todo = [r for r in pop if not r["excluded"]]
+    todo = [r for r in pop if not r["excluded"] and (r["stars"] >= measure_min_stars or "vendor" in r["sources"])]
     if limit:
         todo = todo[:limit]
     log(f"population: {len(pop)} repos, {len(todo)} to measure")
