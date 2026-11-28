@@ -2,61 +2,66 @@
 
 | tools | servers |
 |---|---:|
-| 1-1 | 18 |
-| 2-5 | 70 |
-| 6-10 | 64 |
-| 11-20 | 62 |
-| 21-50 | 51 |
-| 51-100 | 16 |
-| 101+ | 13 |
+| 1-1 | 109 |
+| 2-5 | 402 |
+| 6-10 | 311 |
+| 11-20 | 376 |
+| 21-50 | 370 |
+| 51-100 | 137 |
+| 101+ | 97 |
 
 ### Tool-definition tokens per server
 
 | tokens | servers |
 |---|---:|
-| 0-1000 | 121 |
-| 1001-2500 | 51 |
-| 2501-5000 | 59 |
-| 5001-10000 | 31 |
-| 10001-20000 | 16 |
-| 20001+ | 16 |
+| 0-1000 | 594 |
+| 1001-2500 | 442 |
+| 2501-5000 | 307 |
+| 5001-10000 | 224 |
+| 10001-20000 | 120 |
+| 20001+ | 115 |
 
 ### Largest servers by tool-definition tokens
 
 | server | stars | tools | tokens |
 |---|---:|---:|---:|
+| `salitronic/eda-agent` | 406 | 563 | 148,685 |
+| `morluto/rea` | 481,502 | 186 | 118,723 |
+| `codeofaxel/Kiln` | 260 | 319 | 112,742 |
+| `ayushozha/AdobePremiereProMCP` | 152 | 1,066 | 98,627 |
+| `hostinger/api-mcp-server` | 175 | 460 | 80,695 |
+| `homeassistant-ai/ha-mcp` | 8,154 | 97 | 78,252 |
+| `dreamrec/LivePilot` | 104 | 474 | 77,123 |
+| `lzinga/us-gov-open-data-mcp` | 113 | 358 | 76,502 |
+| `gensecaihq/pfsense-mcp-server` | 123 | 332 | 76,232 |
+| `shuotao/REVIT_MCP_study` | 113 | 239 | 75,027 |
+| `SummerEngine/summer` | 115 | 136 | 74,509 |
+| `decocms/studio` | 418 | 319 | 74,294 |
+| `nirholas/three.ws` | 286 | 333 | 72,287 |
+| `YosefHayim/ebay-mcp` | 213 | 382 | 70,906 |
 | `ruvnet/ruflo/v3/@claude-flow/cli` | 82,573 | 418 | 70,884 |
-| `awdr74100/figwright` | 1,587 | 137 | 64,803 |
-| `liketrek/TREK` | 16,008 | 438 | 62,435 |
-| `mixelpixx/KiCAD-MCP-Server` | 3,600 | 263 | 61,905 |
-| `awslabs/mcp/src/billing-cost-management-mcp-server` | 9,963 | 50 | 57,323 |
-| `butterbase-ai/butterbase` | 3,034 | 54 | 41,855 |
-| `chigwell/telegram-mcp` | 2,103 | 155 | 36,059 |
-| `fallow-rs/fallow` | 5,421 | 45 | 35,409 |
-| `cloudflare/mcp-server-cloudflare/apps/radar` | 4,500 | 61 | 32,338 |
-| `samugit83/redamon` | 3,533 | 74 | 31,379 |
-| `sooperset/mcp-atlassian` | 6,166 | 96 | 29,095 |
-| `chrisryugj/korean-law-mcp` | 2,941 | 104 | 27,864 |
-| `ruvnet/ruflo` | 82,573 | 253 | 25,933 |
-| `0x4m4/hexstrike-ai` | 13,971 | 150 | 25,815 |
-| `nitrocloudofficial/nitrostack` | 2,560 | 196 | 24,352 |
-| `usertour/usertour` | 2,342 | 82 | 21,141 |
-| `miscusi-peek/cheatengine-mcp-bridge` | 1,866 | 175 | 18,337 |
-| `firecrawl/firecrawl-mcp-server` | 7,936 | 37 | 18,334 |
-| `triggerdotdev/trigger.dev` | 16,837 | 55 | 17,404 |
-| `mvanhorn/printing-press-library/library/cloud/digitalocean` | 2,161 | 631 | 17,252 |
+| `andrewbartels1/SolidworksMCP-python` | 121 | 165 | 70,001 |
+| `INFOKOM-KI/Wazuh-MCP-Server` | 109 | 124 | 68,289 |
+| `ykuwai/ppt-mcp` | 135 | 160 | 67,232 |
+| `aartiq/servicenow-mcp` | 231 | 586 | 66,041 |
+| `kody-hq/kody` | 1,007 | 275 | 65,605 |
 
 ### The 40 most-starred servers measured
 
 | server | stars | tools | tokens | tools with unresolved parts |
 |---|---:|---:|---:|---:|
-| `morluto/rea` | 481,502 | 1 | 13 | 0 |
+| `morluto/rea` | 481,502 | 186 | 118,723 | 181 |
 | `n8n-io/n8n` | 212,363 | 5 | 783 | 1 |
 | `microsoft/markitdown` | 198,806 | 1 | 62 | 0 |
 | `browser-use/browser-use` | 122,261 | 3 | 457 | 0 |
 | `paperclipai/paperclip` | 117,675 | 55 | 9,156 | 15 |
+| `google-gemini/gemini-cli` | 109,279 | 2 | 163 | 0 |
+| `modelcontextprotocol/servers/src/everything` | 92,309 | 25 | 2,924 | 1 |
 | `modelcontextprotocol/servers/src/fetch` | 92,309 | 1 | 295 | 0 |
+| `modelcontextprotocol/servers/src/filesystem` | 92,309 | 16 | 2,870 | 0 |
 | `modelcontextprotocol/servers/src/git` | 92,309 | 14 | 1,525 | 0 |
+| `modelcontextprotocol/servers/src/memory` | 92,309 | 9 | 1,697 | 0 |
+| `modelcontextprotocol/servers/src/sequentialthinking` | 92,309 | 1 | 456 | 0 |
 | `modelcontextprotocol/servers/src/time` | 92,309 | 3 | 484 | 3 |
 | `ruvnet/ruflo` | 82,573 | 253 | 25,933 | 10 |
 | `ruvnet/ruflo/plugins/ruflo-arena` | 82,573 | 6 | 832 | 5 |
@@ -66,85 +71,81 @@
 | `ruvnet/ruflo/v3/@claude-flow/plugin-agent-federation` | 82,573 | 16 | 1,833 | 0 |
 | `ruvnet/ruflo/v3/@claude-flow/plugin-iot-cognitum` | 82,573 | 27 | 1,531 | 0 |
 | `netdata/netdata` | 81,674 | 24 | 4,748 | 23 |
-| `headroomlabs-ai/headroom` | 81,039 | 6 | 782 | 0 |
+| `headroomlabs-ai/headroom` | 81,039 | 6 | 786 | 0 |
 | `thedaviddias/Front-End-Checklist` | 74,845 | 11 | 1,631 | 0 |
 | `upstash/context7` | 65,565 | 9 | 4,374 | 0 |
 | `sansan0/TrendRadar` | 63,929 | 31 | 9,691 | 0 |
 | `ChromeDevTools/chrome-devtools-mcp` | 59,660 | 71 | 12,788 | 13 |
-| `tldraw/tldraw` | 51,644 | 5 | 644 | 0 |
+| `tldraw/tldraw` | 51,644 | 21 | 9,814 | 0 |
 | `reactive-resume/reactive-resume` | 46,171 | 3 | 359 | 0 |
 | `ccxt/ccxt` | 45,013 | 34 | 9,818 | 0 |
+| `github/github-mcp-server` | 34,813 | 123 | 25,944 | 49 |
+| `mksglu/context-mode` | 34,554 | 3 | 215 | 0 |
 | `yamadashy/repomix` | 29,486 | 8 | 2,787 | 0 |
-| `yikart/AiToEarn` | 28,823 | 31 | 3,471 | 11 |
+| `yikart/AiToEarn` | 28,823 | 33 | 5,158 | 3 |
 | `d2lang/d2` | 25,983 | 5 | 316 | 5 |
-| `pascalorg/editor` | 25,840 | 21 | 3,604 | 0 |
+| `pascalorg/editor` | 25,840 | 32 | 17,918 | 11 |
 | `activepieces/activepieces` | 25,765 | 1 | 112 | 0 |
-| `different-ai/openwork` | 24,620 | 101 | 16,517 | 5 |
+| `different-ai/openwork` | 24,620 | 101 | 17,530 | 5 |
 | `czlonkowski/n8n-mcp` | 23,317 | 29 | 10,376 | 0 |
 | `screenpipe/screenpipe` | 22,584 | 43 | 8,907 | 0 |
 | `rocketride-org/rocketride-server` | 19,971 | 2 | 89 | 0 |
-| `compiler-explorer/compiler-explorer` | 19,202 | 7 | 1,779 | 0 |
-| `ahmedkhaleel2004/gitdiagram` | 19,151 | 4 | 1,119 | 1 |
-| `nukeop/nuclear` | 19,028 | 4 | 330 | 0 |
-| `apify/apify-mcp-server` | 18,231 | 47 | 6,783 | 47 |
-| `zhouxiaoka/autoclip` | 17,802 | 14 | 2,243 | 0 |
-| `xpzouying/xiaohongshu-mcp` | 17,365 | 18 | 2,864 | 1 |
-| `triggerdotdev/trigger.dev` | 16,837 | 55 | 17,404 | 3 |
 
 ### Tool names shared by the most servers
 
 | tool name | servers |
 |---|---:|
-| `context` | 57 |
-| `search` | 52 |
-| `sql` | 51 |
-| `fetch` | 6 |
-| `list_projects` | 6 |
-| `search_tools` | 6 |
-| `models_list` | 6 |
-| `create_project` | 5 |
-| `list_libraries` | 5 |
-| `delete_file` | 5 |
-| `send_message` | 5 |
-| `list_categories` | 4 |
-| `list_agents` | 4 |
-| `get_project` | 4 |
-| `list_tags` | 4 |
-| `list_files` | 4 |
-| `get_blast_radius` | 4 |
-| `read_file` | 4 |
-| `cancel_job` | 4 |
-| `execute_code` | 4 |
+| `search` | 78 |
+| `list_projects` | 38 |
+| `read_file` | 33 |
+| `create_project` | 25 |
+| `screenshot` | 24 |
+| `fetch` | 22 |
+| `query` | 21 |
+| `list_files` | 21 |
+| `health_check` | 21 |
+| `write_file` | 19 |
+| `memory_search` | 19 |
+| `send_message` | 19 |
+| `list_templates` | 18 |
+| `search_docs` | 17 |
+| `get_document` | 17 |
+| `delete_file` | 16 |
+| `list_sessions` | 16 |
+| `remember` | 16 |
+| `echo` | 15 |
+| `list_categories` | 15 |
 
 ### Annotation hints by language
 
 | language | tools | with any hint | % |
 |---|---:|---:|---:|
-| js | 3,984 | 1,404 | 35.2 |
-| py | 1,788 | 534 | 29.9 |
-| go | 1,707 | 1,403 | 82.2 |
-| rs | 199 | 59 | 29.6 |
+| js | 27,934 | 8,646 | 31.0 |
+| py | 17,118 | 3,800 | 22.2 |
+| go | 5,580 | 2,481 | 44.5 |
+| rs | 1,185 | 498 | 42.0 |
+| json | 158 | 73 | 46.2 |
 
 ### Lint findings across all servers
 
 | code | findings | servers with at least one |
 |---|---:|---:|
-| MC001 | 163 | 30 |
-| MC002 | 338 | 10 |
-| MC003 | 167 | 12 |
-| MC004 | 112 | 23 |
-| MC005 | 127 | 37 |
-| MC010 | 895 | 27 |
-| MC011 | 6,452 | 132 |
-| MC012 | 401 | 47 |
-| MC013 | 7 | 1 |
-| MC020 | 212 | 4 |
-| MC021 | 21 | 4 |
-| MC030 | 228 | 53 |
-| MC031 | 5 | 4 |
-| MC032 | 3,794 | 160 |
-| MC040 | 195 | 112 |
-| MC050 | 63 | 63 |
+| MC001 | 1,497 | 134 |
+| MC002 | 835 | 62 |
+| MC003 | 407 | 74 |
+| MC004 | 603 | 167 |
+| MC005 | 731 | 236 |
+| MC010 | 2,015 | 146 |
+| MC011 | 59,459 | 917 |
+| MC012 | 3,403 | 254 |
+| MC013 | 20 | 8 |
+| MC020 | 240 | 8 |
+| MC021 | 393 | 21 |
+| MC030 | 1,622 | 487 |
+| MC031 | 16 | 13 |
+| MC032 | 32,452 | 1,285 |
+| MC040 | 951 | 437 |
+| MC050 | 459 | 459 |
 
 ### Validation: live `tools/list` vs static extraction
 

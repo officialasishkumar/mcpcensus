@@ -11,8 +11,23 @@ How much context do MCP servers cost an agent, and how well-formed are their too
 2. **A census.** It finds MCP server repositories (official registry, GitHub topics, vendor list),
    extracts their tool definitions *statically* from source, and measures all of them the same way.
 
-Results of the November 2026 run are in [results/RESULTS.md](results/RESULTS.md). The talk built on them is
-in [TALK.md](TALK.md).
+## Results (28 November 2026)
+
+Full results, tables and limits: [results/RESULTS.md](results/RESULTS.md). The talk built on them:
+[TALK.md](TALK.md).
+
+- 1,802 MCP servers in 1,375 repositories (every eligible repository with at least 100 stars, plus vendor
+  servers), 51,975 tools.
+- The median server costs **1,952 tokens** of tool definitions per request; **13.0%** cost more than
+  10,000 and 6.4% more than 20,000. Descriptions are only 35% of those tokens; schemas and names are the rest.
+- **37.1%** of parameters have no description; 1.9% of tools have no description.
+- 29.8% of tools declare any annotation hint; **66.5%** of tools named like delete, drop, write or exec
+  declare none. mcp-go's defaults advertise 858 read-style tools as destructive.
+- 633 tool names in 29 servers break the Anthropic/OpenAI function-name rule; `search` is a tool name in
+  78 repositories.
+- 1.7% of descriptions address the model; read by hand, none asks it to ignore instructions or hides what
+  a tool does.
+- Validation against 12 live first-party servers: 258/258 tools found, 91.8% of live tokens recovered.
 
 ## Install
 
@@ -97,8 +112,10 @@ mcpcensus validate --dump         # trusted servers only: Docker tools/list vs s
    repository with at least 100 stars, plus every vendor repository, is measured, in descending star order.
 2. **Fetch.** The tarball of the default branch at a pinned commit is streamed; only source files and
    manifests (≤ 400 KB each) are written to disk. Test, example, docs, build and vendor directories are
-   skipped. For repositories over 20 MB only source files under a path containing "mcp" (and the
-   manifests above them) are downloaded. Responses are cached under `.cache/`.
+   skipped. Repositories whose disk usage exceeds 20 MB are checked through the git tree API: if the
+   snapshot is under 150 MB the tarball is used as usual, otherwise only source files under a path
+   containing "mcp" (and the manifests above them) are downloaded (138 of 2,503 repositories).
+   Responses are cached under `.cache/`.
 3. **Extract, statically.** No third-party code is run. Each language has a small evaluator for literal
    values that never executes anything:
    - TypeScript/JavaScript: `server.tool(...)`, `server.registerTool(...)`, `addTool({...})`, tool objects
@@ -128,7 +145,7 @@ mcpcensus validate --dump         # trusted servers only: Docker tools/list vs s
 - **Static extraction undercounts what it cannot resolve.** Values built at runtime (schemas assembled
   imperatively, descriptions read from files or the network, OpenAPI-generated tools) are left out or
   partly empty. Every tool with an unresolved part is flagged; the results report the share and a
-  robustness check on fully resolved servers. On the validation set, static extraction recovered 91.9%
+  robustness check on fully resolved servers. On the validation set, static extraction recovered 91.8%
   of the live tokens for the same tools.
 - **Static extraction counts every tool in the source**, including tools behind feature flags,
   opt-in capabilities or toolsets that are off by default. For five of the twelve validated servers the
@@ -137,10 +154,16 @@ mcpcensus validate --dump         # trusted servers only: Docker tools/list vs s
 - **Remote-only servers are not measured.** Most registry entries are hosted endpoints with no public
   source; they would need credentials and live calls.
 - **Languages:** Java, Kotlin, C#, Ruby, PHP and Swift servers are counted as not measured.
-- **Popularity is GitHub stars**, a rough proxy for use. Download counts were not used.
+- **Popularity is GitHub stars**, a rough proxy for use and sometimes inflated (one repository created in
+  April 2026 shows 481,502 stars). Download counts were not used.
+- **Two outliers were corrected by hand** after reading their source (`HAND_CORRECTIONS` in
+  `analyze.py`): a generated API catalog that is not exposed as MCP tools, and integration tools that load
+  only when enabled.
 - **Pattern-based checks are heuristics.** Destructive-name detection and instruction-phrase detection
   are word lists; reported examples were read by hand.
-- The census is a snapshot of default branches on the date in RESULTS.md.
+- The census is a snapshot of default branches on the date in RESULTS.md. To re-analyse it offline, run
+  `mcpcensus census analyze` (it reads `results/raw/*.gz`); to resume or extend a run, gunzip
+  `repos.jsonl`, `servers.jsonl`, `tools.jsonl` and `population.json` in `results/raw/` first.
 
 ## Safety
 
