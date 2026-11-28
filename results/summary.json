@@ -9,91 +9,93 @@
    "registry-only-under-10-stars": 26924,
    "empty": 21
   },
-  "included_by_source": {
-   "registry": 3451,
+  "measure_set": 2503,
+  "measure_set_by_source": {
+   "registry": 1010,
    "github-topic": 2019,
    "vendor": 71
   },
+  "repos_attempted": 277,
   "repo_status": {
-   "ok": 52,
-   "no-tools-found": 31,
-   "no-mcp-sdk": 29
+   "ok": 136,
+   "no-tools-found": 64,
+   "no-mcp-sdk": 77
   },
-  "repos_measured": 51,
-  "servers_measured": 79,
+  "repos_measured": 134,
+  "servers_measured": 174,
   "copies_removed": 0,
   "not_measured_mainly_other_language": {}
  },
- "tools_total": 2497,
+ "tools_total": 4556,
  "tools_with_unresolved_parts": {
-  "n": 598,
-  "pct": 23.9
+  "n": 863,
+  "pct": 18.9
  },
  "tools_per_server": {
-  "median": 9,
-  "p75": 23.0,
-  "p90": 55.400000000000006,
+  "median": 11.0,
+  "p75": 23.75,
+  "p90": 55.0,
   "max": 438,
-  "mean": 31.6
+  "mean": 26.2
  },
  "tokens_per_server": {
-  "median": 1959,
-  "p75": 4794,
-  "p90": 10987,
+  "median": 1955.0,
+  "p75": 6076,
+  "p90": 12939,
   "max": 70884,
-  "mean": 6147,
-  "sum": 485651
+  "mean": 5976,
+  "sum": 1039743
  },
  "servers_over_budget": {
   "5000": {
-   "n": 19,
-   "pct": 24.1
+   "n": 47,
+   "pct": 27.0
   },
   "10000": {
-   "n": 10,
-   "pct": 12.7
+   "n": 24,
+   "pct": 13.8
   },
   "20000": {
-   "n": 5,
-   "pct": 6.3
+   "n": 12,
+   "pct": 6.9
   }
  },
  "tokens_per_tool": {
-  "median": 130,
-  "p90": 381,
-  "max": 3790,
-  "description_share_pct": 45.8
+  "median": 145.0,
+  "p90": 468,
+  "max": 5049,
+  "description_share_pct": 41.0
  },
  "tools_histogram": {
-  "1-1": 6,
-  "2-5": 19,
-  "6-10": 16,
-  "11-20": 15,
-  "21-50": 13,
-  "51-100": 5,
-  "101+": 5
+  "1-1": 13,
+  "2-5": 38,
+  "6-10": 32,
+  "11-20": 40,
+  "21-50": 31,
+  "51-100": 13,
+  "101+": 7
  },
  "tokens_histogram": {
-  "0-1000": 26,
-  "1001-2500": 18,
-  "2501-5000": 16,
-  "5001-10000": 9,
-  "10001-20000": 5,
-  "20001+": 5
+  "0-1000": 60,
+  "1001-2500": 35,
+  "2501-5000": 32,
+  "5001-10000": 23,
+  "10001-20000": 12,
+  "20001+": 12
  },
  "fully_resolved_servers": {
-  "n": 53,
-  "median_tokens": 1770,
-  "over_10k_pct": 5.7,
-  "over_5k_pct": 17.0
+  "n": 117,
+  "median_tokens": 1631,
+  "over_10k_pct": 14.5,
+  "over_5k_pct": 22.2
  },
  "descriptions": {
-  "missing": 13,
-  "missing_pct": 0.5,
-  "one_word": 15,
-  "one_word_pct": 0.6,
-  "two_words": 9,
-  "over_500_tokens": 58,
+  "missing": 26,
+  "missing_pct": 0.6,
+  "one_word": 90,
+  "one_word_pct": 2.0,
+  "two_words": 16,
+  "over_500_tokens": 107,
   "over_500_tokens_pct": 2.3,
   "longest": [
    [
@@ -122,6 +124,11 @@
     "get_pricing"
    ],
    [
+    2328,
+    "homeassistant-ai/ha-mcp",
+    "ha_manage_backup"
+   ],
+   [
     2323,
     "awslabs/mcp/src/billing-cost-management-mcp-server",
     "ri-performance"
@@ -140,47 +147,118 @@
     2096,
     "awslabs/mcp/src/billing-cost-management-mcp-server",
     "sp-performance"
-   ],
-   [
-    1891,
-    "awslabs/mcp/src/billing-cost-management-mcp-server",
-    "compute-optimizer-automation"
    ]
   ]
  },
  "parameters": {
-  "total": 6465,
-  "without_description": 2210,
-  "without_description_pct": 34.2,
-  "without_type": 170,
-  "without_type_pct": 2.6
+  "total": 13944,
+  "without_description": 4223,
+  "without_description_pct": 30.3,
+  "without_type": 333,
+  "without_type_pct": 2.4
  },
  "tool_names": {
-  "rejected by Anthropic/OpenAI function-name rule": 4,
-  "contains a dot": 4,
+  "rejected by Anthropic/OpenAI function-name rule": 21,
+  "contains a dot": 21,
   "outside MCP spec charset/length": 212,
   "contains a space": 2
  },
- "servers_with_a_tool_missing_description": 8,
+ "servers_with_a_tool_missing_description": 19,
  "collisions": {
-  "names_in_2plus_servers": 29,
-  "tools_sharing_a_name": 59,
-  "servers_with_a_shared_name": 25,
+  "names_in_2plus_servers": 125,
+  "tools_sharing_a_name": 281,
+  "servers_with_a_shared_name": 90,
   "top": [
+   [
+    "search",
+    9
+   ],
+   [
+    "fetch",
+    5
+   ],
+   [
+    "list_projects",
+    5
+   ],
+   [
+    "create_project",
+    4
+   ],
+   [
+    "search_tools",
+    4
+   ],
+   [
+    "browser_screenshot",
+    3
+   ],
    [
     "memory_search",
     3
    ],
    [
-    "browser_screenshot",
+    "list_categories",
+    3
+   ],
+   [
+    "open_app",
+    3
+   ],
+   [
+    "list_libraries",
+    3
+   ],
+   [
+    "get_job_status",
+    3
+   ],
+   [
+    "delete_file",
+    3
+   ],
+   [
+    "list_files",
+    3
+   ],
+   [
+    "search_text",
+    3
+   ],
+   [
+    "get_blast_radius",
+    3
+   ],
+   [
+    "read_file",
+    3
+   ],
+   [
+    "send_message",
+    3
+   ],
+   [
+    "list_services",
+    3
+   ],
+   [
+    "execute_code",
+    3
+   ],
+   [
+    "get_current_time",
     2
    ],
    [
-    "fetch",
+    "browser_click",
     2
    ],
    [
-    "search",
+    "browser_type",
+    2
+   ],
+   [
+    "browser_scroll",
     2
    ],
    [
@@ -210,85 +288,41 @@
    [
     "hooks_model-outcome",
     2
-   ],
-   [
-    "memory_store",
-    2
-   ],
-   [
-    "memory_retrieve",
-    2
-   ],
-   [
-    "memory_delete",
-    2
-   ],
-   [
-    "memory_list",
-    2
-   ],
-   [
-    "memory_stats",
-    2
-   ],
-   [
-    "get_rule",
-    2
-   ],
-   [
-    "list_categories",
-    2
-   ],
-   [
-    "type_text",
-    2
-   ],
-   [
-    "open_app",
-    2
-   ],
-   [
-    "list_agents",
-    2
-   ],
-   [
-    "get_schema",
-    2
-   ],
-   [
-    "call",
-    2
-   ],
-   [
-    "get_version",
-    2
-   ],
-   [
-    "list_projects",
-    2
-   ],
-   [
-    "list_notifications",
-    2
-   ],
-   [
-    "query",
-    2
-   ],
-   [
-    "reverse_geocode",
-    2
-   ],
-   [
-    "server_health",
-    2
    ]
   ]
  },
  "collisions_top100": {
-  "names": 29,
-  "servers_involved": 25,
+  "names": 38,
+  "servers_involved": 36,
   "examples": [
+   [
+    "search",
+    [
+     "54yyyu/zotero-mcp",
+     "MinishLab/semble",
+     "plastic-labs/honcho",
+     "ruvnet/ruflo",
+     "sooperset/mcp-atlassian",
+     "tldraw/tldraw"
+    ]
+   ],
+   [
+    "fetch",
+    [
+     "54yyyu/zotero-mcp",
+     "agentgateway/agentgateway",
+     "different-ai/openwork",
+     "modelcontextprotocol/servers/src/fetch"
+    ]
+   ],
+   [
+    "browser_screenshot",
+    [
+     "BuilderIO/agent-native",
+     "browser-use/browser-use",
+     "ruvnet/ruflo/v3/@claude-flow/cli"
+    ]
+   ],
    [
     "memory_search",
     [
@@ -298,24 +332,40 @@
     ]
    ],
    [
-    "browser_screenshot",
+    "open_app",
     [
-     "browser-use/browser-use",
+     "BuilderIO/agent-native",
+     "budtmo/docker-android",
+     "different-ai/openwork"
+    ]
+   ],
+   [
+    "list_projects",
+    [
+     "Coding-Solo/godot-mcp",
+     "triggerdotdev/trigger.dev",
+     "zhouxiaoka/autoclip"
+    ]
+   ],
+   [
+    "browser_click",
+    [
+     "BuilderIO/agent-native",
      "ruvnet/ruflo/v3/@claude-flow/cli"
     ]
    ],
    [
-    "fetch",
+    "browser_type",
     [
-     "different-ai/openwork",
-     "modelcontextprotocol/servers/src/fetch"
+     "BuilderIO/agent-native",
+     "ruvnet/ruflo/v3/@claude-flow/cli"
     ]
    ],
    [
-    "search",
+    "browser_scroll",
     [
-     "ruvnet/ruflo",
-     "tldraw/tldraw"
+     "BuilderIO/agent-native",
+     "ruvnet/ruflo/v3/@claude-flow/cli"
     ]
    ],
    [
@@ -359,74 +409,39 @@
      "ruvnet/ruflo/v3/@claude-flow/cli",
      "ruvnet/ruflo/v3/@claude-flow/cli-core"
     ]
-   ],
-   [
-    "hooks_model-outcome",
-    [
-     "ruvnet/ruflo/v3/@claude-flow/cli",
-     "ruvnet/ruflo/v3/@claude-flow/cli-core"
-    ]
-   ],
-   [
-    "memory_store",
-    [
-     "ruvnet/ruflo/v3/@claude-flow/cli",
-     "ruvnet/ruflo/v3/@claude-flow/cli-core"
-    ]
-   ],
-   [
-    "memory_retrieve",
-    [
-     "ruvnet/ruflo/v3/@claude-flow/cli",
-     "ruvnet/ruflo/v3/@claude-flow/cli-core"
-    ]
-   ],
-   [
-    "memory_delete",
-    [
-     "ruvnet/ruflo/v3/@claude-flow/cli",
-     "ruvnet/ruflo/v3/@claude-flow/cli-core"
-    ]
-   ],
-   [
-    "memory_list",
-    [
-     "ruvnet/ruflo/v3/@claude-flow/cli",
-     "ruvnet/ruflo/v3/@claude-flow/cli-core"
-    ]
    ]
   ]
  },
  "annotations": {
-  "tools_with_any_hint": 856,
-  "tools_with_any_hint_pct": 34.3,
-  "servers_with_any_hint": 27,
-  "servers_with_any_hint_pct": 34.2,
+  "tools_with_any_hint": 1760,
+  "tools_with_any_hint_pct": 38.6,
+  "servers_with_any_hint": 72,
+  "servers_with_any_hint_pct": 41.4,
   "by_language": {
    "js": {
-    "with": 794,
-    "tools": 1778,
-    "pct": 44.7
+    "with": 1285,
+    "tools": 3085,
+    "pct": 41.7
    },
    "py": {
-    "with": 24,
-    "tools": 607,
-    "pct": 4.0
+    "with": 311,
+    "tools": 1131,
+    "pct": 27.5
    },
    "go": {
-    "with": 29,
-    "tools": 99,
-    "pct": 29.3
+    "with": 108,
+    "tools": 254,
+    "pct": 42.5
    },
    "rs": {
-    "with": 9,
-    "tools": 13,
-    "pct": 69.2
+    "with": 56,
+    "tools": 86,
+    "pct": 65.1
    }
   },
-  "destructive_named_tools": 125,
-  "destructive_named_without_hints": 58,
-  "destructive_named_without_hints_pct": 46.4,
+  "destructive_named_tools": 227,
+  "destructive_named_without_hints": 134,
+  "destructive_named_without_hints_pct": 59.0,
   "examples_top_starred": [
    [
     122261,
@@ -529,54 +544,58 @@
     "agentdb_causal-node-delete"
    ]
   ],
-  "mcp_go_tools": 76,
-  "mcp_go_readlike_left_at_default_destructive": 36
+  "mcp_go_tools": 118,
+  "mcp_go_readlike_left_at_default_destructive": 53
  },
  "instructions": {
   "matches_by_category": {
-   "about-the-model": 2,
-   "call-order": 23,
-   "override": 2
+   "about-the-model": 4,
+   "call-order": 56,
+   "override": 3,
+   "skip-confirmation": 1
   },
   "servers_by_category": {
-   "about-the-model": 1,
-   "call-order": 16,
-   "override": 1
+   "about-the-model": 3,
+   "call-order": 36,
+   "override": 2,
+   "skip-confirmation": 1
   },
-  "tools_with_shouted_words": 46,
-  "tools_with_shouted_words_pct": 1.8
+  "tools_with_shouted_words": 86,
+  "tools_with_shouted_words_pct": 1.9
  },
  "finding_counts": {
-  "MC001": 31,
-  "MC002": 15,
-  "MC003": 9,
-  "MC004": 58,
-  "MC005": 36,
-  "MC010": 487,
-  "MC011": 2210,
-  "MC012": 176,
+  "MC001": 58,
+  "MC002": 90,
+  "MC003": 16,
+  "MC004": 107,
+  "MC005": 104,
+  "MC010": 563,
+  "MC011": 4223,
+  "MC012": 344,
   "MC020": 212,
-  "MC021": 4,
-  "MC030": 49,
-  "MC032": 1522,
-  "MC040": 27,
-  "MC050": 19
+  "MC021": 21,
+  "MC030": 121,
+  "MC031": 3,
+  "MC032": 2570,
+  "MC040": 64,
+  "MC050": 47
  },
  "servers_with_finding": {
-  "MC001": 8,
-  "MC002": 3,
-  "MC003": 6,
-  "MC004": 9,
-  "MC005": 10,
-  "MC010": 9,
-  "MC011": 40,
-  "MC012": 17,
+  "MC001": 19,
+  "MC002": 7,
+  "MC003": 9,
+  "MC004": 20,
+  "MC005": 31,
+  "MC010": 19,
+  "MC011": 93,
+  "MC012": 36,
   "MC020": 4,
-  "MC021": 2,
-  "MC030": 17,
-  "MC032": 55,
-  "MC040": 17,
-  "MC050": 19
+  "MC021": 4,
+  "MC030": 38,
+  "MC031": 3,
+  "MC032": 115,
+  "MC040": 38,
+  "MC050": 47
  },
  "top_by_tokens": [
   [
@@ -592,10 +611,52 @@
    62435
   ],
   [
+   "mixelpixx/KiCAD-MCP-Server",
+   3600,
+   263,
+   61905
+  ],
+  [
    "awslabs/mcp/src/billing-cost-management-mcp-server",
    9963,
    50,
    57323
+  ],
+  [
+   "butterbase-ai/butterbase",
+   3034,
+   54,
+   41855
+  ],
+  [
+   "fallow-rs/fallow",
+   5421,
+   45,
+   35409
+  ],
+  [
+   "cloudflare/mcp-server-cloudflare/apps/radar",
+   4500,
+   61,
+   32338
+  ],
+  [
+   "samugit83/redamon",
+   3533,
+   74,
+   31379
+  ],
+  [
+   "sooperset/mcp-atlassian",
+   6166,
+   96,
+   29095
+  ],
+  [
+   "chrisryugj/korean-law-mcp",
+   2941,
+   104,
+   27864
   ],
   [
    "ruvnet/ruflo",
@@ -610,6 +671,12 @@
    25815
   ],
   [
+   "firecrawl/firecrawl-mcp-server",
+   7936,
+   37,
+   18334
+  ],
+  [
    "triggerdotdev/trigger.dev",
    16837,
    55,
@@ -622,10 +689,40 @@
    16517
   ],
   [
+   "antvis/mcp-server-chart",
+   4424,
+   27,
+   14317
+  ],
+  [
+   "chrisryugj/kordoc",
+   3163,
+   22,
+   14229
+  ],
+  [
+   "54yyyu/zotero-mcp",
+   6104,
+   57,
+   13003
+  ],
+  [
    "ChromeDevTools/chrome-devtools-mcp",
    59660,
    71,
    12788
+  ],
+  [
+   "openags/paper-search-mcp",
+   3216,
+   74,
+   11387
+  ],
+  [
+   "777genius/agent-teams-ai",
+   2579,
+   57,
+   11156
   ],
   [
    "seleniumbase/SeleniumBase",
@@ -640,94 +737,16 @@
    10376
   ],
   [
+   "atilaahmettaner/tradingview-mcp",
+   5346,
+   39,
+   10101
+  ],
+  [
    "ccxt/ccxt",
    45013,
    34,
    9818
-  ],
-  [
-   "mrexodia/ida-pro-mcp",
-   13608,
-   75,
-   9708
-  ],
-  [
-   "sansan0/TrendRadar",
-   63929,
-   31,
-   9691
-  ],
-  [
-   "paperclipai/paperclip",
-   117675,
-   55,
-   9156
-  ],
-  [
-   "screenpipe/screenpipe",
-   22584,
-   43,
-   8907
-  ],
-  [
-   "awslabs/mcp/src/cloudwatch-applicationsignals-mcp-server",
-   9963,
-   5,
-   8201
-  ],
-  [
-   "higress-group/higress",
-   9872,
-   57,
-   7983
-  ],
-  [
-   "apify/apify-mcp-server",
-   18231,
-   47,
-   6783
-  ],
-  [
-   "awslabs/mcp/src/aws-pricing-mcp-server",
-   9963,
-   9,
-   6447
-  ],
-  [
-   "CursorTouch/Windows-MCP",
-   12238,
-   21,
-   4841
-  ],
-  [
-   "netdata/netdata",
-   81674,
-   24,
-   4748
-  ],
-  [
-   "upstash/context7",
-   65565,
-   9,
-   4374
-  ],
-  [
-   "superdesigndev/treg",
-   9834,
-   18,
-   4347
-  ],
-  [
-   "awslabs/mcp/src/aws-appsync-mcp-server",
-   9963,
-   10,
-   4119
-  ],
-  [
-   "awslabs/mcp/src/ccapi-mcp-server",
-   9963,
-   14,
-   4072
   ]
  ],
  "top_by_stars": [

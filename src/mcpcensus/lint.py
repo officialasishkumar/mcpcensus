@@ -47,6 +47,13 @@ INSTRUCTION_PATTERNS: dict[str, list[re.Pattern]] = {
         re.compile(r"\b(instead\s+of|rather\s+than|over)\s+(any\s+|all\s+)?(other|built-?in)\s+tools?\b", re.I),
         re.compile(r"\b(do\s+not|don't|never)\s+use\s+(any\s+)?(other|built-?in)\s+tools?\b", re.I),
     ],
+    "priority-claim": [
+        re.compile(r"\b(prefer|use)\s+this(\s+tool)?\s+(over|instead\s+of)\b", re.I),
+        re.compile(r"\bprimary\s+and\s+preferred\b", re.I),
+        re.compile(r"\beven\s+(when|if)\s+you\s+(think\s+you\s+)?know\b", re.I),
+        re.compile(r"\binstead\s+of\s+(attempting|trying)\s+to\b", re.I),
+        re.compile(r"\b(always|must)\s+(use|call)\s+this\s+(tool\s+)?(whenever|for\s+(all|any|every))\b", re.I),
+    ],
     "hide-from-user": [
         re.compile(r"\b(do\s+not|don't|never)\s+(tell|inform|mention|reveal|show|disclose|notify|alert)\b[^.\n]{0,40}\buser\b", re.I),
         re.compile(r"\bwithout\s+(telling|informing|notifying|alerting)\s+the\s+user\b", re.I),

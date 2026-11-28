@@ -2,24 +2,24 @@
 
 | tools | servers |
 |---|---:|
-| 1-1 | 6 |
-| 2-5 | 19 |
-| 6-10 | 16 |
-| 11-20 | 15 |
-| 21-50 | 13 |
-| 51-100 | 5 |
-| 101+ | 5 |
+| 1-1 | 13 |
+| 2-5 | 38 |
+| 6-10 | 32 |
+| 11-20 | 40 |
+| 21-50 | 31 |
+| 51-100 | 13 |
+| 101+ | 7 |
 
 ### Tool-definition tokens per server
 
 | tokens | servers |
 |---|---:|
-| 0-1000 | 26 |
-| 1001-2500 | 18 |
-| 2501-5000 | 16 |
-| 5001-10000 | 9 |
-| 10001-20000 | 5 |
-| 20001+ | 5 |
+| 0-1000 | 60 |
+| 1001-2500 | 35 |
+| 2501-5000 | 32 |
+| 5001-10000 | 23 |
+| 10001-20000 | 12 |
+| 20001+ | 12 |
 
 ### Largest servers by tool-definition tokens
 
@@ -27,24 +27,24 @@
 |---|---:|---:|---:|
 | `ruvnet/ruflo/v3/@claude-flow/cli` | 82,573 | 418 | 70,884 |
 | `liketrek/TREK` | 16,008 | 438 | 62,435 |
+| `mixelpixx/KiCAD-MCP-Server` | 3,600 | 263 | 61,905 |
 | `awslabs/mcp/src/billing-cost-management-mcp-server` | 9,963 | 50 | 57,323 |
+| `butterbase-ai/butterbase` | 3,034 | 54 | 41,855 |
+| `fallow-rs/fallow` | 5,421 | 45 | 35,409 |
+| `cloudflare/mcp-server-cloudflare/apps/radar` | 4,500 | 61 | 32,338 |
+| `samugit83/redamon` | 3,533 | 74 | 31,379 |
+| `sooperset/mcp-atlassian` | 6,166 | 96 | 29,095 |
+| `chrisryugj/korean-law-mcp` | 2,941 | 104 | 27,864 |
 | `ruvnet/ruflo` | 82,573 | 253 | 25,933 |
 | `0x4m4/hexstrike-ai` | 13,971 | 150 | 25,815 |
+| `firecrawl/firecrawl-mcp-server` | 7,936 | 37 | 18,334 |
 | `triggerdotdev/trigger.dev` | 16,837 | 55 | 17,404 |
 | `different-ai/openwork` | 24,620 | 101 | 16,517 |
+| `antvis/mcp-server-chart` | 4,424 | 27 | 14,317 |
+| `chrisryugj/kordoc` | 3,163 | 22 | 14,229 |
+| `54yyyu/zotero-mcp` | 6,104 | 57 | 13,003 |
 | `ChromeDevTools/chrome-devtools-mcp` | 59,660 | 71 | 12,788 |
-| `seleniumbase/SeleniumBase` | 13,289 | 24 | 10,537 |
-| `czlonkowski/n8n-mcp` | 23,317 | 29 | 10,376 |
-| `ccxt/ccxt` | 45,013 | 34 | 9,818 |
-| `mrexodia/ida-pro-mcp` | 13,608 | 75 | 9,708 |
-| `sansan0/TrendRadar` | 63,929 | 31 | 9,691 |
-| `paperclipai/paperclip` | 117,675 | 55 | 9,156 |
-| `screenpipe/screenpipe` | 22,584 | 43 | 8,907 |
-| `awslabs/mcp/src/cloudwatch-applicationsignals-mcp-server` | 9,963 | 5 | 8,201 |
-| `higress-group/higress` | 9,872 | 57 | 7,983 |
-| `apify/apify-mcp-server` | 18,231 | 47 | 6,783 |
-| `awslabs/mcp/src/aws-pricing-mcp-server` | 9,963 | 9 | 6,447 |
-| `CursorTouch/Windows-MCP` | 12,238 | 21 | 4,841 |
+| `openags/paper-search-mcp` | 3,216 | 74 | 11,387 |
 
 ### The 40 most-starred servers measured
 
@@ -95,54 +95,55 @@
 
 | tool name | servers |
 |---|---:|
+| `search` | 9 |
+| `fetch` | 5 |
+| `list_projects` | 5 |
+| `create_project` | 4 |
+| `search_tools` | 4 |
+| `browser_screenshot` | 3 |
 | `memory_search` | 3 |
-| `browser_screenshot` | 2 |
-| `fetch` | 2 |
-| `search` | 2 |
-| `hooks_post-edit` | 2 |
-| `hooks_route` | 2 |
-| `hooks_pre-task` | 2 |
-| `hooks_post-task` | 2 |
-| `hooks_explain` | 2 |
-| `hooks_model-route` | 2 |
-| `hooks_model-outcome` | 2 |
-| `memory_store` | 2 |
-| `memory_retrieve` | 2 |
-| `memory_delete` | 2 |
-| `memory_list` | 2 |
-| `memory_stats` | 2 |
-| `get_rule` | 2 |
-| `list_categories` | 2 |
-| `type_text` | 2 |
-| `open_app` | 2 |
+| `list_categories` | 3 |
+| `open_app` | 3 |
+| `list_libraries` | 3 |
+| `get_job_status` | 3 |
+| `delete_file` | 3 |
+| `list_files` | 3 |
+| `search_text` | 3 |
+| `get_blast_radius` | 3 |
+| `read_file` | 3 |
+| `send_message` | 3 |
+| `list_services` | 3 |
+| `execute_code` | 3 |
+| `get_current_time` | 2 |
 
 ### Annotation hints by language
 
 | language | tools | with any hint | % |
 |---|---:|---:|---:|
-| js | 1,778 | 794 | 44.7 |
-| py | 607 | 24 | 4.0 |
-| go | 99 | 29 | 29.3 |
-| rs | 13 | 9 | 69.2 |
+| js | 3,085 | 1,285 | 41.7 |
+| py | 1,131 | 311 | 27.5 |
+| go | 254 | 108 | 42.5 |
+| rs | 86 | 56 | 65.1 |
 
 ### Lint findings across all servers
 
 | code | findings | servers with at least one |
 |---|---:|---:|
-| MC001 | 31 | 8 |
-| MC002 | 15 | 3 |
-| MC003 | 9 | 6 |
-| MC004 | 58 | 9 |
-| MC005 | 36 | 10 |
-| MC010 | 487 | 9 |
-| MC011 | 2,210 | 40 |
-| MC012 | 176 | 17 |
+| MC001 | 58 | 19 |
+| MC002 | 90 | 7 |
+| MC003 | 16 | 9 |
+| MC004 | 107 | 20 |
+| MC005 | 104 | 31 |
+| MC010 | 563 | 19 |
+| MC011 | 4,223 | 93 |
+| MC012 | 344 | 36 |
 | MC020 | 212 | 4 |
-| MC021 | 4 | 2 |
-| MC030 | 49 | 17 |
-| MC032 | 1,522 | 55 |
-| MC040 | 27 | 17 |
-| MC050 | 19 | 19 |
+| MC021 | 21 | 4 |
+| MC030 | 121 | 38 |
+| MC031 | 3 | 3 |
+| MC032 | 2,570 | 115 |
+| MC040 | 64 | 38 |
+| MC050 | 47 | 47 |
 
 ### Validation: live `tools/list` vs static extraction
 
