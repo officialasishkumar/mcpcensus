@@ -101,7 +101,8 @@ def _search(gh: GitHub, q: str) -> list[dict]:
     items = []
     for page in range(1, 11):
         data = gh.get("/search/repositories", {"q": q, "sort": "stars", "order": "desc", "per_page": 100, "page": page})
-        time.sleep(2.2)  # search API: 30 requests/minute
+        if not gh.last_cached:
+            time.sleep(2.2)  # search API: 30 requests/minute
         batch = data.get("items", [])
         items += batch
         if len(batch) < 100:
@@ -119,7 +120,8 @@ def search_topic(gh: GitHub, topic: str, min_stars: int, extra: str = "") -> lis
         star = f"stars:>={lo}" if hi is None else f"stars:{lo}..{hi}"
         q = f"topic:{topic} {star} fork:false {extra}".strip()
         head = gh.get("/search/repositories", {"q": q, "per_page": 1})
-        time.sleep(2.2)
+        if not gh.last_cached:
+            time.sleep(2.2)
         total = head.get("total_count", 0)
         if total > 1000 and (hi is None or hi - lo > 1):
             top = hi if hi is not None else lo * 64

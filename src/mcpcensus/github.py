@@ -41,6 +41,7 @@ class GitHub:
         (self.cache / "api").mkdir(parents=True, exist_ok=True)
         self.max_age = max_age_s
         self.calls = 0
+        self.last_cached = False
 
     def _headers(self, accept="application/vnd.github+json"):
         h = {"User-Agent": UA, "Accept": accept, "X-GitHub-Api-Version": "2022-11-28"}
@@ -84,7 +85,9 @@ class GitHub:
         if params:
             url += "?" + urllib.parse.urlencode(params)
         cp = self._cache_path("GET " + url)
+        self.last_cached = False
         if use_cache and cp.exists() and time.time() - cp.stat().st_mtime < self.max_age:
+            self.last_cached = True
             return json.loads(cp.read_text())
         try:
             with self._open(urllib.request.Request(url, headers=self._headers())) as r:
