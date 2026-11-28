@@ -93,10 +93,12 @@ mcpcensus validate --dump         # trusted servers only: Docker tools/list vs s
    `modelcontextprotocol` and `mcp` (the last three only if the name or description says "server"), and a
    hand-kept list of first-party vendor servers ([vendors.txt](src/mcpcensus/vendors.txt)). Repositories
    are de-duplicated by canonical name; forks, archived repositories, SDKs, frameworks and "awesome"
-   lists are excluded, as are registry-only repositories with fewer than 10 stars.
+   lists are excluded, as are registry-only repositories with fewer than 10 stars. Of the rest, every
+   repository with at least 100 stars, plus every vendor repository, is measured, in descending star order.
 2. **Fetch.** The tarball of the default branch at a pinned commit is streamed; only source files and
    manifests (≤ 400 KB each) are written to disk. Test, example, docs, build and vendor directories are
-   skipped. Responses are cached under `.cache/`.
+   skipped. For repositories over 20 MB only source files under a path containing "mcp" (and the
+   manifests above them) are downloaded. Responses are cached under `.cache/`.
 3. **Extract, statically.** No third-party code is run. Each language has a small evaluator for literal
    values that never executes anything:
    - TypeScript/JavaScript: `server.tool(...)`, `server.registerTool(...)`, `addTool({...})`, tool objects
@@ -110,7 +112,9 @@ mcpcensus validate --dump         # trusted servers only: Docker tools/list vs s
    - Go: mark3labs/mcp-go `mcp.NewTool(...)` options and the official go-sdk `mcp.Tool{...}` literals, with
      input schemas from `jsonschema.Schema` literals or inferred from the handler's argument struct.
    - Rust: rmcp `#[tool(...)]` methods with `Parameters<T>` structs (schemars-style).
-   - A package counts as an MCP server only if a manifest depends on an MCP server SDK.
+   - A repository counts only if a manifest depends on an MCP SDK, and a tool counts only if its package
+     contains MCP server code (`McpServer`, `FastMCP`/`MCPServer`, `NewMCPServer`, rmcp `ServerHandler`, …)
+     or its file mentions MCP. This keeps out agents' internal tools and client code.
 4. **Group.** A repository is one server, unless three or more runnable packages in it (npm `bin`, Python
    `[project.scripts]`, Go module, Cloudflare `wrangler` config) each define tools; then each is a server.
    Servers whose tool names and descriptions are identical to a more-starred server are dropped as copies.

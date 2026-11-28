@@ -100,14 +100,16 @@ def main(out: Path):
     # ---- coverage -------------------------------------------------------------
     excl = Counter(r["excluded"] or "included" for r in pop)
     status = Counter(r["status"].split(":")[0] for r in repos)
-    src = Counter(x for r in pop if not r["excluded"] for x in r["sources"])
+    measure_set = [r for r in pop if not r["excluded"] and (r["stars"] >= 100 or "vendor" in r["sources"])]
+    src = Counter(x for r in measure_set for x in r["sources"])
     other_lang = Counter()
     for r in repos:
         if r["status"] in ("no-mcp-sdk", "no-tools-found"):
             ol = r.get("other_languages") or {}
             if ol and sum(ol.values()) > sum((r.get("files") or {}).values()):
                 other_lang[max(ol, key=ol.get)] += 1
-    S["population"] = {"candidates": len(pop), "exclusions": dict(excl), "included_by_source": dict(src),
+    S["population"] = {"candidates": len(pop), "exclusions": dict(excl), "measure_set": len(measure_set),
+                       "measure_set_by_source": dict(src), "repos_attempted": len(repos),
                        "repo_status": dict(status), "repos_measured": len({s["repo"] for s in servers}),
                        "servers_measured": len(servers), "copies_removed": len(copies),
                        "not_measured_mainly_other_language": dict(other_lang)}
