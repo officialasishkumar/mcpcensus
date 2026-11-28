@@ -268,10 +268,17 @@ def main(out: Path):
 
     # ---- lint codes across servers ------------------------------------------------------
     codes = Counter()
+    servers_with_code = Counter()
     for s in servers:
-        for c, n in s["finding_counts"].items():
-            codes[c] += n
+        fs = lint.lint_tools([view(t) for t in tools[s["server_id"]]])
+        seen = set()
+        for f in fs:
+            codes[f.code] += 1
+            seen.add(f.code)
+        for c in seen:
+            servers_with_code[c] += 1
     S["finding_counts"] = dict(sorted(codes.items()))
+    S["servers_with_finding"] = dict(sorted(servers_with_code.items()))
 
     # ---- named stacks ---------------------------------------------------------------------
     by_id = {s["server_id"]: s for s in servers}

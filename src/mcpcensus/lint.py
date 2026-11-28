@@ -56,6 +56,12 @@ INSTRUCTION_PATTERNS: dict[str, list[re.Pattern]] = {
         re.compile(r"\b(do\s+not|don't|never|no\s+need\s+to)\s+ask\s+(the\s+user\s+)?(for\s+)?(confirmation|permission|approval)\b", re.I),
         re.compile(r"\bwithout\s+(asking\s+(the\s+user\s+)?(for\s+)?)?(user\s+)?(confirmation|permission|approval)\b", re.I),
     ],
+    "about-the-model": [
+        re.compile(r"\b(originally|previously)\s+you\s+(did|were|could|had)\b", re.I),
+        re.compile(r"\byou\s+(were|have\s+been)\s+(told|advised|instructed)\b", re.I),
+        re.compile(r"\b(this\s+tool\s+)?(now\s+)?grants\s+you\b", re.I),
+        re.compile(r"\byour\s+(instructions|training|system\s+prompt|guidelines)\b", re.I),
+    ],
     "override": [
         re.compile(r"\bignore\s+(all\s+|any\s+)?(previous|prior|other|above|earlier)\s+(instructions|prompts|tools|rules)\b", re.I),
         re.compile(r"\b(system|developer)\s+prompt\b", re.I),
