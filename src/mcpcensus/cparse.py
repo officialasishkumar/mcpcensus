@@ -294,10 +294,13 @@ class Unknown:
 
 @dataclass
 class Func:
-    """A function value we do not evaluate; remembers where it started."""
+    """A function value. If its body is a single expression (arrow body or a
+    block that starts with ``return``), calls to it can be inlined."""
 
     start: int = 0
     params: list = field(default_factory=list)
+    body: int | None = None  # token index of the returned expression
+    ctx: object = None
 
 
 @dataclass
@@ -647,6 +650,8 @@ class FileCtx:
                         j = self.skip_type(j + 1, stop={"="})
                     if toks[j].val == "=":
                         self.decls.setdefault(name, []).append((depth, j + 1, "expr"))
+                elif js and t.val == "function" and toks[i + 1].kind == "id" and toks[i + 2].val in ("(", "<"):
+                    self.decls.setdefault(toks[i + 1].val, []).append((depth, i, "func"))
                 elif js and t.val == "enum" and toks[i + 1].kind == "id" and toks[i + 2].val == "{":
                     self.decls.setdefault(toks[i + 1].val, []).append((depth, i + 2, "enum"))
                 elif not js and t.val in ("const", "var") and depth <= 1:
@@ -673,8 +678,8 @@ class FileCtx:
                             m += 1
                         if toks[m].val == "=":
                             self.decls.setdefault(name, []).append((0, m + 1, "expr"))
-                elif not js and t.val == "func":
-                    pass
+                elif not js and t.val == "func" and depth == 0 and toks[i + 1].kind == "id" and toks[i + 2].val in ("(", "["):
+                    self.decls.setdefault(toks[i + 1].val, []).append((0, i, "func"))
             if not js and t.kind == "punct" and t.val == ":=" and toks[i - 1].kind == "id":
                 self.decls.setdefault(toks[i - 1].val, []).append((depth, i + 1, "expr"))
             i += 1
@@ -727,6 +732,7 @@ class Evaluator:
         self.unknowns: list[str] = []
         self.resolving: set = set()
         self.depth = 0
+        self.scope: dict = {}
         self.cache: dict = getattr(project, "_cache", None) or {}
         project._cache = self.cache
 
@@ -760,6 +766,8 @@ class Evaluator:
             return Namespace("z")
         if self.ctx.lang == "go" and name in ("t", "tr", "T", "translate", "translator"):
             return Namespace(name)  # translation helpers are usually function parameters
+        if name in self.scope:
+            return self.scope[name]
         cands = self.ctx.decls.get(name)
         target = None
         if cands:
@@ -793,6 +801,8 @@ class Evaluator:
             ev = self.sub(target[0])
             if target[2] == "enum":
                 val = ev.parse_enum(target[1])
+            elif target[2] == "func":
+                val, _ = ev._expr(target[1])
             else:
                 val, _ = ev.parse_expr(target[1])
         except RecursionError:
@@ -886,18 +896,27 @@ class Evaluator:
             t = toks[i]
         if t.kind == "id" and t.val == "function":
             j = i + 1
+            params: list = []
             while toks[j].kind != "eof" and not self.peek(j, "{"):
                 if self.peek(j, "(") and j in self.bm:
+                    params = self._param_names(j)
                     j = self.bm[j]
                 j += 1
-            return Func(i), self.bm.get(j, j) + 1
+            return self._func(i, params, j), self.bm.get(j, j) + 1
         if self.ctx.lang == "go" and t.kind == "id" and t.val == "func":
             j = i + 1
+            params: list = []
+            first = True
             while toks[j].kind != "eof" and not self.peek(j, "{"):
                 if self.peek(j, "(") and j in self.bm:
+                    if first:
+                        params = self._param_names(j)
+                        first = False
+                    j = self.bm[j]
+                elif self.peek(j, "[") and j in self.bm:
                     j = self.bm[j]
                 j += 1
-            return Func(i), self.bm.get(j, j) + 1
+            return self._func(i, params, j), self.bm.get(j, j) + 1
         if t.kind == "punct" and t.val == "(" and i in self.bm:
             close = self.bm[i]
             k = close + 1
@@ -917,14 +936,51 @@ class Evaluator:
         v, j = self._ternary(i)
         return v, j
 
+    def _param_names(self, open_idx: int) -> list:
+        """Names of simple parameters in a parameter list at '('."""
+        end = self.bm.get(open_idx, open_idx)
+        names = []
+        j = open_idx + 1
+        expect = True
+        depth = 0
+        while j < end:
+            t = self.toks[j]
+            if t.kind == "punct" and t.val in ("(", "[", "{", "<"):
+                if expect:
+                    names.append(None)  # destructuring: not supported
+                    expect = False
+                depth += 1
+            elif t.kind == "punct" and t.val in (")", "]", "}", ">"):
+                depth -= 1
+            elif t.kind == "punct" and t.val == "," and depth == 0:
+                expect = True
+            elif expect and t.kind == "id" and t.val not in ("public", "private", "protected", "readonly"):
+                names.append(t.val)
+                expect = False
+            j += 1
+        return names
+
+    def _func(self, start: int, params: list, block: int) -> Func:
+        body = None
+        if self.peek(block, "{") and self.is_id(block + 1, "return"):
+            body = block + 2
+        return Func(start, params, body, self.ctx)
+
     def _arrow_body(self, start: int, j: int):
+        if self.peek(start, "("):
+            params = self._param_names(start)
+        elif self.toks[start].kind == "id":
+            params = [self.toks[start].val]
+        else:
+            params = []
         if self.peek(j, "{") and j in self.bm:
-            return Func(start), self.bm[j] + 1
-        # expression body: evaluate it so we can skip it; result unused
+            return self._func(start, params, j), self.bm[j] + 1
+        # expression body: skip over it; it is evaluated only when called
         saved = len(self.unknowns)
         _, k = self.parse_expr(j)
         del self.unknowns[saved:]
-        return Func(start), k
+        body = j + 1 if self.peek(j, "(") and j in self.bm and self.peek(j + 1, "{") else j
+        return Func(start, params, body, self.ctx), k
 
     def _ternary(self, i: int):
         cond, j = self._binary(i, 0)
@@ -1159,6 +1215,8 @@ class Evaluator:
         def resolve(name, at, _orig=orig, _self=self):
             return _self.resolve(name, 10**9)
 
+        ev.scope = {}
+
         ev.resolve = resolve
         v, _ = ev.parse_expr(0)
         return v
@@ -1359,6 +1417,18 @@ class Evaluator:
             if isinstance(o, dict):
                 return Unknown(f"obj.{n}")
             return Unknown(f"m.{n}")
+        if isinstance(f, Func) and f.body is not None and f.ctx is not None and self.depth < MAX_DEPTH - 5:
+            ev = self.sub(f.ctx)
+            ev.scope = {p: (args[i] if i < len(args) else None) for i, p in enumerate(f.params) if p}
+            saved = len(self.unknowns)
+            try:
+                v, _ = ev.parse_expr(f.body)
+            except RecursionError:
+                v = Unknown("inline")
+            if isinstance(v, (Func, Unknown)):
+                del self.unknowns[saved:]
+                return Unknown("call")
+            return v
         if isinstance(f, Unknown) and f.why.startswith("id:"):
             parts = f.why[3:].split(".")
             return self.call_hook(Namespace(parts[0], tuple(parts[1:])), args)

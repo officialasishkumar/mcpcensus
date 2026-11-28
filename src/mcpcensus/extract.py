@@ -143,6 +143,9 @@ def extract_dir(root: str | Path, langs: set | None = None) -> dict:
         for path, src in by_lang["js"].items():
             if path not in names and re.search(r"\b(enum|const)\b", src) and len(src) < 150_000:
                 files.append(FileCtx(path, src, "js"))
+        dialects = _js_dialects(root, manifest_dirs)
+        for f in files:
+            f.dialect = dialect_for(Path(f.path), dialects)
         if files:
             try:
                 tools += [dict(t, _lang="js") for t in jsextract.extract_project(Project(files))]
@@ -178,6 +181,39 @@ def extract_dir(root: str | Path, langs: set | None = None) -> dict:
         "errors": errors,
         **detect_sdks(root),
     }
+
+
+def _js_dialects(root: Path, manifest_dirs: set) -> dict[str, str]:
+    """For each directory with a package.json: which JSON Schema dialect its
+    MCP SDK emits for zod schemas."""
+    out = {}
+    for d in manifest_dirs:
+        txt = read_text(root / d / "package.json")
+        if not txt:
+            continue
+        try:
+            pj = json.loads(txt)
+        except ValueError:
+            continue
+        deps = {}
+        for k in ("dependencies", "devDependencies", "peerDependencies"):
+            if isinstance(pj.get(k), dict):
+                deps.update(pj[k])
+        if "@modelcontextprotocol/server" in deps:
+            out[d] = "v2"
+        elif "zod" in deps:
+            out[d] = "zod4" if re.match(r"[\^~>=]*\s*4", str(deps["zod"])) else "zod3"
+    return out
+
+
+def dialect_for(rel: Path, dialects: dict[str, str]) -> str:
+    p = rel.parent
+    while True:
+        if str(p) in dialects:
+            return dialects[str(p)]
+        if str(p) in ("", "."):
+            return dialects.get(".", "zod3")
+        p = p.parent
 
 
 def _plausible_name(n) -> bool:

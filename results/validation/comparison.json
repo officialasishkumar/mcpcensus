@@ -1,0 +1,2217 @@
+[
+ {
+  "live_tools": 44,
+  "static_tools": 44,
+  "matched": 44,
+  "only_live": [],
+  "only_static": [],
+  "live_tokens": 16981,
+  "static_tokens": 17016,
+  "token_ratio": 1.0021,
+  "matched_live_tokens": 16981,
+  "matched_static_tokens": 17016,
+  "desc_equal": 44,
+  "params_equal": 44,
+  "per_tool": [
+   {
+    "name": "advsec_get_alert_details",
+    "static": 146,
+    "live": 138,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "advsec_get_alerts",
+    "static": 780,
+    "live": 817,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "core_get_identity_ids",
+    "static": 87,
+    "live": 80,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "core_list_project_teams",
+    "static": 180,
+    "live": 172,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "core_list_projects",
+    "static": 189,
+    "live": 180,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "pipelines_artifact",
+    "static": 198,
+    "live": 190,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "pipelines_build",
+    "static": 705,
+    "live": 734,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "pipelines_build_log",
+    "static": 241,
+    "live": 232,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "pipelines_definition",
+    "static": 543,
+    "live": 577,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "pipelines_run",
+    "static": 170,
+    "live": 162,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "pipelines_write",
+    "static": 889,
+    "live": 923,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repo_branch",
+    "static": 259,
+    "live": 251,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repo_create_branch",
+    "static": 223,
+    "live": 215,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repo_file",
+    "static": 318,
+    "live": 315,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repo_file_write",
+    "static": 297,
+    "live": 289,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repo_pull_request",
+    "static": 713,
+    "live": 729,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repo_pull_request_org",
+    "static": 265,
+    "live": 256,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repo_pull_request_thread",
+    "static": 412,
+    "live": 417,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repo_pull_request_thread_write",
+    "static": 594,
+    "live": 624,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repo_pull_request_write",
+    "static": 758,
+    "live": 757,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repo_repository",
+    "static": 235,
+    "live": 227,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repo_search_commits",
+    "static": 380,
+    "live": 369,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "search_code",
+    "static": 224,
+    "live": 214,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "search_wiki",
+    "static": 196,
+    "live": 187,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "search_workitem",
+    "static": 251,
+    "live": 239,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "testplan",
+    "static": 348,
+    "live": 338,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "testplan_show_test_results_from_build_id",
+    "static": 230,
+    "live": 223,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "testplan_test_case_write",
+    "static": 357,
+    "live": 347,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "testplan_test_plan_write",
+    "static": 252,
+    "live": 244,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "testplan_test_suite_write",
+    "static": 299,
+    "live": 289,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "wiki",
+    "static": 523,
+    "live": 515,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "wiki_upsert_page",
+    "static": 225,
+    "live": 217,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "wit_backlog",
+    "static": 476,
+    "live": 501,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "wit_query",
+    "static": 516,
+    "live": 518,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "wit_work_item",
+    "static": 622,
+    "live": 628,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "wit_work_item_attachment",
+    "static": 342,
+    "live": 334,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "wit_work_item_attachment_link",
+    "static": 185,
+    "live": 177,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "wit_work_item_attachment_upload",
+    "static": 175,
+    "live": 168,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "wit_work_item_comment_write",
+    "static": 260,
+    "live": 250,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "wit_work_item_link_write",
+    "static": 1004,
+    "live": 981,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "wit_work_item_write",
+    "static": 856,
+    "live": 904,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "work",
+    "static": 376,
+    "live": 367,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "work_capacity_write",
+    "static": 358,
+    "live": 340,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "work_iteration_write",
+    "static": 359,
+    "live": 346,
+    "desc_equal": true,
+    "params_equal": true
+   }
+  ],
+  "id": "azure-devops",
+  "repo": "microsoft/azure-devops-mcp",
+  "sha": "a8d7675a0fba54a6d221053414c3d565859eebd2",
+  "subdir": "",
+  "package": "npm:@azure-devops/mcp@2.11.1",
+  "version": "2.11.1"
+ },
+ {
+  "live_tools": 33,
+  "static_tools": 71,
+  "matched": 33,
+  "only_live": [],
+  "only_static": [
+   "analyze_heapsnapshot_contexts",
+   "click_at",
+   "close_heapsnapshot",
+   "compare_heapsnapshots",
+   "configure_webauthn",
+   "evaluate",
+   "execute_3p_developer_tool",
+   "execute_webmcp_tool",
+   "get_devtools_comments",
+   "get_heapsnapshot_class_nodes",
+   "get_heapsnapshot_details",
+   "get_heapsnapshot_dominators",
+   "get_heapsnapshot_duplicate_strings",
+   "get_heapsnapshot_edges",
+   "get_heapsnapshot_object_details",
+   "get_heapsnapshot_retainers",
+   "get_heapsnapshot_retaining_paths",
+   "get_heapsnapshot_summary",
+   "get_os_app_state",
+   "get_tab_id",
+   "install_extension",
+   "install_pwa",
+   "launch_pwa",
+   "list_3p_developer_tools",
+   "list_extensions",
+   "list_webmcp_tools",
+   "mock_network",
+   "navigate",
+   "open_devtools",
+   "query_heapsnapshot_objects",
+   "reload_extension",
+   "remove_network_mock",
+   "resolve_devtools_comment",
+   "reveal_in_devtools",
+   "screenshot",
+   "trigger_extension_action",
+   "uninstall_extension",
+   "uninstall_pwa"
+  ],
+  "live_tokens": 6922,
+  "static_tokens": 12667,
+  "token_ratio": 1.83,
+  "matched_live_tokens": 6922,
+  "matched_static_tokens": 6283,
+  "desc_equal": 27,
+  "params_equal": 3,
+  "per_tool": [
+   {
+    "name": "click",
+    "static": 111,
+    "live": 136,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "close_page",
+    "static": 81,
+    "live": 87,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "drag",
+    "static": 109,
+    "live": 134,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "emulate",
+    "static": 534,
+    "live": 577,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "evaluate_script",
+    "static": 488,
+    "live": 431,
+    "desc_equal": false,
+    "params_equal": false
+   },
+   {
+    "name": "fill",
+    "static": 141,
+    "live": 166,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "fill_form",
+    "static": 224,
+    "live": 249,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "get_console_message",
+    "static": 149,
+    "live": 111,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "get_css_styles",
+    "static": 419,
+    "live": 459,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "get_network_request",
+    "static": 240,
+    "live": 219,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "handle_dialog",
+    "static": 96,
+    "live": 121,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "hover",
+    "static": 90,
+    "live": 115,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "lighthouse_audit",
+    "static": 168,
+    "live": 189,
+    "desc_equal": false,
+    "params_equal": false
+   },
+   {
+    "name": "list_console_messages",
+    "static": 311,
+    "live": 313,
+    "desc_equal": false,
+    "params_equal": false
+   },
+   {
+    "name": "list_network_requests",
+    "static": 317,
+    "live": 278,
+    "desc_equal": false,
+    "params_equal": false
+   },
+   {
+    "name": "list_pages",
+    "static": 29,
+    "live": 51,
+    "desc_equal": false,
+    "params_equal": true
+   },
+   {
+    "name": "navigate_page",
+    "static": 219,
+    "live": 263,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "new_page",
+    "static": 170,
+    "live": 217,
+    "desc_equal": false,
+    "params_equal": false
+   },
+   {
+    "name": "performance_analyze_insight",
+    "static": 143,
+    "live": 169,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "performance_start_trace",
+    "static": 248,
+    "live": 276,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "performance_stop_trace",
+    "static": 96,
+    "live": 124,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "press_key",
+    "static": 182,
+    "live": 207,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "resize_page",
+    "static": 100,
+    "live": 144,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "screencast_start",
+    "static": 87,
+    "live": 109,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "screencast_stop",
+    "static": 30,
+    "live": 78,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "select_page",
+    "static": 105,
+    "live": 105,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "set_logpoints",
+    "static": 423,
+    "live": 449,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "take_heapsnapshot",
+    "static": 92,
+    "live": 118,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "take_screenshot",
+    "static": 265,
+    "live": 290,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "take_snapshot",
+    "static": 163,
+    "live": 190,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "type_text",
+    "static": 92,
+    "live": 118,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "upload_file",
+    "static": 152,
+    "live": 177,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "wait_for",
+    "static": 209,
+    "live": 252,
+    "desc_equal": true,
+    "params_equal": false
+   }
+  ],
+  "id": "chrome-devtools",
+  "repo": "ChromeDevTools/chrome-devtools-mcp",
+  "sha": "8dd516e3de26ee159a51dae2f3ed58db92ced72a",
+  "subdir": "",
+  "package": "npm:chrome-devtools-mcp@1.14.0",
+  "version": "1.14.0"
+ },
+ {
+  "live_tools": 2,
+  "static_tools": 8,
+  "matched": 2,
+  "only_live": [],
+  "only_static": [
+   "find-symbol",
+   "get-upgrade-guide",
+   "glob-code",
+   "grep-code",
+   "read-code",
+   "submit-docs-feedback"
+  ],
+  "live_tokens": 1136,
+  "static_tokens": 4301,
+  "token_ratio": 3.7861,
+  "matched_live_tokens": 1136,
+  "matched_static_tokens": 1184,
+  "desc_equal": 1,
+  "params_equal": 2,
+  "per_tool": [
+   {
+    "name": "query-docs",
+    "static": 564,
+    "live": 564,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "resolve-library-id",
+    "static": 620,
+    "live": 572,
+    "desc_equal": false,
+    "params_equal": true
+   }
+  ],
+  "id": "context7",
+  "repo": "upstash/context7",
+  "sha": "f65b49389be58035d302d854a744f0fd329a1579",
+  "subdir": "packages/mcp",
+  "package": "npm:@upstash/context7-mcp@4.9.1",
+  "version": "4.9.1"
+ },
+ {
+  "live_tools": 16,
+  "static_tools": 25,
+  "matched": 16,
+  "only_live": [],
+  "only_static": [
+   "get-roots-list",
+   "simulate-research-query",
+   "trigger-elicitation-request",
+   "trigger-elicitation-request-async",
+   "trigger-event",
+   "trigger-multi-step-elicitation",
+   "trigger-sampling-request",
+   "trigger-sampling-request-async",
+   "trigger-url-elicitation"
+  ],
+  "live_tokens": 1721,
+  "static_tokens": 2924,
+  "token_ratio": 1.699,
+  "matched_live_tokens": 1721,
+  "matched_static_tokens": 1527,
+  "desc_equal": 16,
+  "params_equal": 15,
+  "per_tool": [
+   {
+    "name": "echo",
+    "static": 57,
+    "live": 58,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get-annotated-message",
+    "static": 105,
+    "live": 106,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get-env",
+    "static": 88,
+    "live": 105,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get-header-params",
+    "static": 74,
+    "live": 179,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "get-resource-links",
+    "static": 81,
+    "live": 81,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get-resource-reference",
+    "static": 107,
+    "live": 106,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get-structured-content",
+    "static": 76,
+    "live": 77,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get-sum",
+    "static": 72,
+    "live": 73,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get-tiny-image",
+    "static": 29,
+    "live": 46,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "gzip-file-as-resource",
+    "static": 245,
+    "live": 244,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "toggle-simulated-logging",
+    "static": 75,
+    "live": 92,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "toggle-subscriber-updates",
+    "static": 70,
+    "live": 87,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "trigger-list-changed",
+    "static": 119,
+    "live": 120,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "trigger-log-messages",
+    "static": 115,
+    "live": 132,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "trigger-long-running-operation",
+    "static": 87,
+    "live": 87,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "trigger-resource-update",
+    "static": 127,
+    "live": 128,
+    "desc_equal": true,
+    "params_equal": true
+   }
+  ],
+  "id": "everything",
+  "repo": "modelcontextprotocol/servers",
+  "sha": "f779c21cea825ec201820ac7acbbc107a6c1eabd",
+  "subdir": "src/everything",
+  "package": "npm:@modelcontextprotocol/server-everything@2.4.0",
+  "version": "2.4.0"
+ },
+ {
+  "live_tools": 1,
+  "static_tools": 1,
+  "matched": 1,
+  "only_live": [],
+  "only_static": [],
+  "live_tokens": 296,
+  "static_tokens": 295,
+  "token_ratio": 0.9966,
+  "matched_live_tokens": 296,
+  "matched_static_tokens": 295,
+  "desc_equal": 1,
+  "params_equal": 1,
+  "per_tool": [
+   {
+    "name": "fetch",
+    "static": 295,
+    "live": 296,
+    "desc_equal": true,
+    "params_equal": true
+   }
+  ],
+  "id": "fetch",
+  "repo": "modelcontextprotocol/servers",
+  "sha": "f1515d83c834e8b1910ee773389b05f994436a7b",
+  "subdir": "src/fetch",
+  "package": "pypi:mcp-server-fetch==2026.11.27",
+  "version": "2026.11.27"
+ },
+ {
+  "live_tools": 16,
+  "static_tools": 16,
+  "matched": 16,
+  "only_live": [],
+  "only_static": [],
+  "live_tokens": 2925,
+  "static_tokens": 2870,
+  "token_ratio": 0.9812,
+  "matched_live_tokens": 2925,
+  "matched_static_tokens": 2870,
+  "desc_equal": 16,
+  "params_equal": 16,
+  "per_tool": [
+   {
+    "name": "append_file",
+    "static": 187,
+    "live": 188,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "copy_file",
+    "static": 133,
+    "live": 134,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "create_directory",
+    "static": 134,
+    "live": 135,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "directory_tree",
+    "static": 307,
+    "live": 315,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "edit_file",
+    "static": 337,
+    "live": 338,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_file_info",
+    "static": 123,
+    "live": 124,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "list_allowed_directories",
+    "static": 79,
+    "live": 80,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "list_directory",
+    "static": 141,
+    "live": 142,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "list_directory_with_sizes",
+    "static": 178,
+    "live": 179,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "move_file",
+    "static": 173,
+    "live": 174,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "read_file",
+    "static": 142,
+    "live": 160,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "read_media_file",
+    "static": 126,
+    "live": 127,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "read_multiple_files",
+    "static": 141,
+    "live": 142,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "read_text_file",
+    "static": 221,
+    "live": 239,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "search_files",
+    "static": 303,
+    "live": 302,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "write_file",
+    "static": 145,
+    "live": 146,
+    "desc_equal": true,
+    "params_equal": true
+   }
+  ],
+  "id": "filesystem",
+  "repo": "modelcontextprotocol/servers",
+  "sha": "f779c21cea825ec201820ac7acbbc107a6c1eabd",
+  "subdir": "src/filesystem",
+  "package": "npm:@modelcontextprotocol/server-filesystem@2.4.1",
+  "version": "2.4.1"
+ },
+ {
+  "live_tools": 14,
+  "static_tools": 14,
+  "matched": 14,
+  "only_live": [],
+  "only_static": [],
+  "live_tokens": 1525,
+  "static_tokens": 1525,
+  "token_ratio": 1.0,
+  "matched_live_tokens": 1525,
+  "matched_static_tokens": 1525,
+  "desc_equal": 14,
+  "params_equal": 14,
+  "per_tool": [
+   {
+    "name": "git_add",
+    "static": 74,
+    "live": 74,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_branch",
+    "static": 191,
+    "live": 191,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_checkout",
+    "static": 61,
+    "live": 61,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_commit",
+    "static": 60,
+    "live": 60,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_create_branch",
+    "static": 127,
+    "live": 127,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_diff",
+    "static": 93,
+    "live": 93,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_diff_staged",
+    "static": 70,
+    "live": 70,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_diff_unstaged",
+    "static": 76,
+    "live": 76,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_log",
+    "static": 357,
+    "live": 357,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_merge",
+    "static": 148,
+    "live": 148,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_remote",
+    "static": 97,
+    "live": 97,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_reset",
+    "static": 48,
+    "live": 48,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_show",
+    "static": 76,
+    "live": 76,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "git_status",
+    "static": 47,
+    "live": 47,
+    "desc_equal": true,
+    "params_equal": true
+   }
+  ],
+  "id": "git",
+  "repo": "modelcontextprotocol/servers",
+  "sha": "f1515d83c834e8b1910ee773389b05f994436a7b",
+  "subdir": "src/git",
+  "package": "pypi:mcp-server-git==2026.11.27",
+  "version": "2026.11.27"
+ },
+ {
+  "live_tools": 94,
+  "static_tools": 122,
+  "matched": 94,
+  "only_live": [],
+  "only_static": [
+   "add_issue_comment_reaction",
+   "add_issue_reaction",
+   "add_pull_request_review_comment",
+   "add_pull_request_review_comment_reaction",
+   "add_sub_issue",
+   "create_issue",
+   "create_pull_request_review",
+   "delete_pending_pull_request_review",
+   "delete_repository",
+   "find_duplicate",
+   "get_file_blame",
+   "issue_dependency_read",
+   "issue_dependency_write",
+   "remove_issue_comment_reaction",
+   "remove_issue_reaction",
+   "remove_pull_request_review_comment_reaction",
+   "remove_sub_issue",
+   "reprioritize_sub_issue",
+   "request_pull_request_reviewers",
+   "resolve_review_thread",
+   "set_issue_fields",
+   "submit_pending_pull_request_review",
+   "unresolve_review_thread",
+   "update_issue_assignees",
+   "update_issue_labels",
+   "update_issue_state",
+   "update_issue_type",
+   "update_pull_request_draft_state"
+  ],
+  "live_tokens": 24417,
+  "static_tokens": 25804,
+  "token_ratio": 1.0568,
+  "matched_live_tokens": 24417,
+  "matched_static_tokens": 20276,
+  "desc_equal": 92,
+  "params_equal": 65,
+  "per_tool": [
+   {
+    "name": "actions_get",
+    "static": 232,
+    "live": 278,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "actions_list",
+    "static": 555,
+    "live": 588,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "actions_run_trigger",
+    "static": 222,
+    "live": 261,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "add_comment_to_pending_review",
+    "static": 316,
+    "live": 330,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "add_issue_comment",
+    "static": 259,
+    "live": 270,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "add_reply_to_pull_request_comment",
+    "static": 244,
+    "live": 256,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "assign_copilot_to_issue",
+    "static": 148,
+    "live": 233,
+    "desc_equal": false,
+    "params_equal": true
+   },
+   {
+    "name": "assign_copilot_to_issue_with_intent",
+    "static": 312,
+    "live": 408,
+    "desc_equal": false,
+    "params_equal": true
+   },
+   {
+    "name": "create_branch",
+    "static": 93,
+    "live": 107,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "create_gist",
+    "static": 97,
+    "live": 97,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "create_or_update_file",
+    "static": 353,
+    "live": 367,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "create_pull_request",
+    "static": 180,
+    "live": 195,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "create_repository",
+    "static": 126,
+    "live": 127,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "create_repository_ruleset",
+    "static": 567,
+    "live": 739,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "custom_properties_read",
+    "static": 249,
+    "live": 261,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "custom_properties_write",
+    "static": 822,
+    "live": 831,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "delete_file",
+    "static": 112,
+    "live": 126,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "discussion_comment_write",
+    "static": 370,
+    "live": 383,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "dismiss_notification",
+    "static": 81,
+    "live": 80,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "fork_repository",
+    "static": 74,
+    "live": 88,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_code_quality_finding",
+    "static": 91,
+    "live": 104,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_code_scanning_alert",
+    "static": 91,
+    "live": 104,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_commit",
+    "static": 175,
+    "live": 242,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "get_dependabot_alert",
+    "static": 90,
+    "live": 103,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_discussion",
+    "static": 72,
+    "live": 86,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_discussion_comments",
+    "static": 118,
+    "live": 184,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "get_file_contents",
+    "static": 155,
+    "live": 269,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "get_gist",
+    "static": 52,
+    "live": 52,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_global_security_advisory",
+    "static": 63,
+    "live": 63,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_job_logs",
+    "static": 247,
+    "live": 261,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_label",
+    "static": 77,
+    "live": 90,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_latest_release",
+    "static": 59,
+    "live": 73,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_me",
+    "static": 59,
+    "live": 55,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_notification_details",
+    "static": 75,
+    "live": 75,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_release_by_tag",
+    "static": 90,
+    "live": 104,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_repository_tree",
+    "static": 176,
+    "live": 190,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_secret_scanning_alert",
+    "static": 115,
+    "live": 128,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_tag",
+    "static": 75,
+    "live": 89,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_team_members",
+    "static": 82,
+    "live": 77,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_teams",
+    "static": 68,
+    "live": 63,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "issue_read",
+    "static": 264,
+    "live": 332,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "issue_write",
+    "static": 789,
+    "live": 803,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "label_write",
+    "static": 219,
+    "live": 232,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "list_branches",
+    "static": 57,
+    "live": 125,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_code_scanning_alerts",
+    "static": 177,
+    "live": 244,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_commits",
+    "static": 257,
+    "live": 398,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_dependabot_alerts",
+    "static": 133,
+    "live": 199,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_discussion_categories",
+    "static": 78,
+    "live": 91,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "list_discussions",
+    "static": 151,
+    "live": 217,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_gists",
+    "static": 70,
+    "live": 124,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_global_security_advisories",
+    "static": 358,
+    "live": 358,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "list_issue_fields",
+    "static": 138,
+    "live": 151,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "list_issue_types",
+    "static": 102,
+    "live": 115,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "list_issues",
+    "static": 382,
+    "live": 545,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_label",
+    "static": 111,
+    "live": 178,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_notifications",
+    "static": 301,
+    "live": 368,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_org_repository_security_advisories",
+    "static": 115,
+    "live": 115,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "list_pull_requests",
+    "static": 175,
+    "live": 374,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_releases",
+    "static": 57,
+    "live": 210,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_repository_collaborators",
+    "static": 124,
+    "live": 241,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "list_repository_security_advisories",
+    "static": 133,
+    "live": 147,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "list_secret_scanning_alerts",
+    "static": 189,
+    "live": 257,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_starred_repositories",
+    "static": 118,
+    "live": 172,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "list_tags",
+    "static": 57,
+    "live": 125,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "manage_notification_subscription",
+    "static": 91,
+    "live": 91,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "manage_repository_notification_subscription",
+    "static": 112,
+    "live": 125,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "mark_all_notifications_read",
+    "static": 109,
+    "live": 122,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "merge_pull_request",
+    "static": 153,
+    "live": 167,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "projects_get",
+    "static": 453,
+    "live": 462,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "projects_list",
+    "static": 485,
+    "live": 495,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "projects_write",
+    "static": 1176,
+    "live": 1571,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "pull_request_read",
+    "static": 450,
+    "live": 557,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "pull_request_review_write",
+    "static": 462,
+    "live": 518,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "push_files",
+    "static": 170,
+    "live": 182,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "repository_ruleset_read",
+    "static": 728,
+    "live": 791,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "request_copilot_review",
+    "static": 97,
+    "live": 111,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "search_code",
+    "static": 248,
+    "live": 381,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "search_commits",
+    "static": 321,
+    "live": 375,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "search_issues",
+    "static": 233,
+    "live": 436,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "search_orgs",
+    "static": 135,
+    "live": 189,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "search_pull_requests",
+    "static": 201,
+    "live": 400,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "search_repositories",
+    "static": 208,
+    "live": 262,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "search_users",
+    "static": 140,
+    "live": 194,
+    "desc_equal": true,
+    "params_equal": false
+   },
+   {
+    "name": "star_repository",
+    "static": 54,
+    "live": 68,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "sub_issue_write",
+    "static": 359,
+    "live": 373,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "ui_get",
+    "static": 137,
+    "live": 150,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "unstar_repository",
+    "static": 56,
+    "live": 70,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "update_code_scanning_alert",
+    "static": 430,
+    "live": 439,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "update_dependabot_alert",
+    "static": 341,
+    "live": 349,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "update_gist",
+    "static": 94,
+    "live": 94,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "update_issue_comment",
+    "static": 132,
+    "live": 144,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "update_pull_request",
+    "static": 209,
+    "live": 224,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "update_pull_request_branch",
+    "static": 105,
+    "live": 119,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "update_secret_scanning_alert",
+    "static": 390,
+    "live": 400,
+    "desc_equal": true,
+    "params_equal": true
+   }
+  ],
+  "id": "github",
+  "repo": "github/github-mcp-server",
+  "sha": "f0f676878c5fe6e06862bf6c4361fdf8f976ea48",
+  "subdir": "",
+  "package": "oci:ghcr.io/github/github-mcp-server:v2.3.0",
+  "version": "v2.3.0"
+ },
+ {
+  "live_tools": 9,
+  "static_tools": 9,
+  "matched": 9,
+  "only_live": [],
+  "only_static": [],
+  "live_tokens": 1736,
+  "static_tokens": 1697,
+  "token_ratio": 0.9775,
+  "matched_live_tokens": 1736,
+  "matched_static_tokens": 1697,
+  "desc_equal": 9,
+  "params_equal": 9,
+  "per_tool": [
+   {
+    "name": "add_observations",
+    "static": 148,
+    "live": 149,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "create_entities",
+    "static": 197,
+    "live": 198,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "create_relations",
+    "static": 161,
+    "live": 162,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "delete_entities",
+    "static": 130,
+    "live": 131,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "delete_observations",
+    "static": 139,
+    "live": 140,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "delete_relations",
+    "static": 205,
+    "live": 206,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "open_nodes",
+    "static": 222,
+    "live": 231,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "read_graph",
+    "static": 222,
+    "live": 229,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "search_nodes",
+    "static": 273,
+    "live": 290,
+    "desc_equal": true,
+    "params_equal": true
+   }
+  ],
+  "id": "memory",
+  "repo": "modelcontextprotocol/servers",
+  "sha": "53afb97437da20225756908b0de1f1d4de766724",
+  "subdir": "src/memory",
+  "package": "npm:@modelcontextprotocol/server-memory@2.2.2",
+  "version": "2.2.2"
+ },
+ {
+  "live_tools": 25,
+  "static_tools": 84,
+  "matched": 25,
+  "only_live": [],
+  "only_static": [
+   "browser_annotate",
+   "browser_check",
+   "browser_console_clear",
+   "browser_cookie_clear",
+   "browser_cookie_delete",
+   "browser_cookie_get",
+   "browser_cookie_list",
+   "browser_cookie_set",
+   "browser_generate_locator",
+   "browser_get_config",
+   "browser_hide_highlight",
+   "browser_highlight",
+   "browser_keydown",
+   "browser_keyup",
+   "browser_localstorage_clear",
+   "browser_localstorage_delete",
+   "browser_localstorage_get",
+   "browser_localstorage_list",
+   "browser_localstorage_set",
+   "browser_mouse_click_xy",
+   "browser_mouse_down",
+   "browser_mouse_drag_xy",
+   "browser_mouse_move_xy",
+   "browser_mouse_up",
+   "browser_mouse_wheel",
+   "browser_navigate_forward",
+   "browser_network_clear",
+   "browser_network_state_set",
+   "browser_pdf_save",
+   "browser_press_sequentially",
+   "browser_reload",
+   "browser_resume",
+   "browser_route",
+   "browser_route_list",
+   "browser_sessionstorage_clear",
+   "browser_sessionstorage_delete",
+   "browser_sessionstorage_get",
+   "browser_sessionstorage_list",
+   "browser_sessionstorage_set",
+   "browser_set_storage_state",
+   "browser_start_recording",
+   "browser_start_tracing",
+   "browser_start_video",
+   "browser_stop_recording",
+   "browser_stop_tracing",
+   "browser_stop_video",
+   "browser_storage_state",
+   "browser_uncheck",
+   "browser_unroute",
+   "browser_verify_element_visible",
+   "browser_verify_list_visible",
+   "browser_verify_text_visible",
+   "browser_verify_value",
+   "browser_video_chapter",
+   "browser_video_hide_actions",
+   "browser_video_show_actions",
+   "browser_webmcp_call",
+   "browser_webmcp_list",
+   "webmcp_tool"
+  ],
+  "live_tokens": 3938,
+  "static_tokens": 9124,
+  "token_ratio": 2.3169,
+  "matched_live_tokens": 3938,
+  "matched_static_tokens": 3873,
+  "desc_equal": 25,
+  "params_equal": 25,
+  "per_tool": [
+   {
+    "name": "browser_click",
+    "static": 180,
+    "live": 181,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_close",
+    "static": 47,
+    "live": 49,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_console_messages",
+    "static": 161,
+    "live": 166,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_drag",
+    "static": 156,
+    "live": 158,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_drop",
+    "static": 205,
+    "live": 213,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_emulate_media",
+    "static": 251,
+    "live": 254,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_evaluate",
+    "static": 168,
+    "live": 169,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_file_upload",
+    "static": 86,
+    "live": 86,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_fill_form",
+    "static": 228,
+    "live": 230,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_find",
+    "static": 249,
+    "live": 250,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_handle_dialog",
+    "static": 85,
+    "live": 86,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_hover",
+    "static": 95,
+    "live": 97,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_navigate",
+    "static": 63,
+    "live": 65,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_navigate_back",
+    "static": 51,
+    "live": 53,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_network_request",
+    "static": 182,
+    "live": 191,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_network_requests",
+    "static": 194,
+    "live": 200,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_press_key",
+    "static": 82,
+    "live": 84,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_resize",
+    "static": 79,
+    "live": 81,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_run_code_unsafe",
+    "static": 181,
+    "live": 182,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_select_option",
+    "static": 135,
+    "live": 137,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_snapshot",
+    "static": 167,
+    "live": 169,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_tabs",
+    "static": 190,
+    "live": 191,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_take_screenshot",
+    "static": 322,
+    "live": 327,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_type",
+    "static": 172,
+    "live": 173,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "browser_wait_for",
+    "static": 144,
+    "live": 146,
+    "desc_equal": true,
+    "params_equal": true
+   }
+  ],
+  "id": "playwright",
+  "repo": "microsoft/playwright",
+  "sha": "8124fc39233c4c349b9dbebd4abc4103738eae81",
+  "subdir": "packages/playwright-core/src",
+  "package": "npm:@playwright/mcp@0.0.86 (playwright-core 1.66.0-alpha-2026-11-18)",
+  "version": "1.66.0-alpha-2026-11-18"
+ },
+ {
+  "live_tools": 1,
+  "static_tools": 1,
+  "matched": 1,
+  "only_live": [],
+  "only_static": [],
+  "live_tokens": 489,
+  "static_tokens": 456,
+  "token_ratio": 0.9325,
+  "matched_live_tokens": 489,
+  "matched_static_tokens": 456,
+  "desc_equal": 1,
+  "params_equal": 1,
+  "per_tool": [
+   {
+    "name": "sequentialthinking",
+    "static": 456,
+    "live": 489,
+    "desc_equal": true,
+    "params_equal": true
+   }
+  ],
+  "id": "sequential-thinking",
+  "repo": "modelcontextprotocol/servers",
+  "sha": "a13c39e647d8c553501ffe4d3f5d9db9dcc534f7",
+  "subdir": "src/sequentialthinking",
+  "package": "npm:@modelcontextprotocol/server-sequential-thinking@2.2.0",
+  "version": "2.2.0"
+ },
+ {
+  "live_tools": 3,
+  "static_tools": 3,
+  "matched": 3,
+  "only_live": [],
+  "only_static": [],
+  "live_tokens": 476,
+  "static_tokens": 484,
+  "token_ratio": 1.0168,
+  "matched_live_tokens": 476,
+  "matched_static_tokens": 484,
+  "desc_equal": 3,
+  "params_equal": 3,
+  "per_tool": [
+   {
+    "name": "convert_time",
+    "static": 180,
+    "live": 176,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_current_time",
+    "static": 87,
+    "live": 85,
+    "desc_equal": true,
+    "params_equal": true
+   },
+   {
+    "name": "get_time_ago",
+    "static": 217,
+    "live": 215,
+    "desc_equal": true,
+    "params_equal": true
+   }
+  ],
+  "id": "time",
+  "repo": "modelcontextprotocol/servers",
+  "sha": "f1515d83c834e8b1910ee773389b05f994436a7b",
+  "subdir": "src/time",
+  "package": "pypi:mcp-server-time==2026.11.27",
+  "version": "2026.11.27"
+ }
+]

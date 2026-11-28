@@ -289,6 +289,11 @@ def extract_project(project: Project, sources: dict[str, str]) -> list[dict]:
                 schema = None
                 if "InputSchema" in fields:
                     sv = fields["InputSchema"]
+                    if isinstance(sv, GoCall):
+                        inner = next((a for a in sv.args if isinstance(a, dict)), None)
+                        if inner is not None:
+                            unk.append("schema-wrapper")  # e.g. WithPagination(&jsonschema.Schema{...})
+                            sv = inner
                     if isinstance(sv, dict):
                         schema = _go_schema(sv, unk)
                     else:

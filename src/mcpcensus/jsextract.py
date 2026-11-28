@@ -26,18 +26,47 @@ def _annotations(v):
     return None
 
 
+DIALECT = {"v": "zod3"}  # set per file by extract_project
+
+
+def _finish(s: dict) -> dict:
+    """Apply the JSON Schema dialect the package's SDK/zod emits:
+    zod3 + zod-to-json-schema: draft-07, additionalProperties false;
+    zod4 toJSONSchema: 2020-12, additionalProperties false;
+    SDK v2 (@modelcontextprotocol/server): 2020-12, input mode (no additionalProperties)."""
+    d = DIALECT["v"]
+    s = dict(s)
+    if d == "v2":
+        _strip_ap(s)
+        s["$schema"] = "https://json-schema.org/draft/2020-12/schema"
+    elif d == "zod4":
+        s["$schema"] = "https://json-schema.org/draft/2020-12/schema"
+    else:
+        s["$schema"] = SDK_SCHEMA_URI
+    return s
+
+
+def _strip_ap(s):
+    if isinstance(s, dict):
+        if s.get("additionalProperties") is False:
+            del s["additionalProperties"]
+        for v in s.values():
+            _strip_ap(v)
+    elif isinstance(s, list):
+        for v in s:
+            _strip_ap(v)
+
+
 def schema_from(v, unknowns, sdk: bool):
     """Turn an evaluated schema value into JSON Schema."""
+    import copy
+
     if isinstance(v, Zod):
-        s = dict(v.schema)
-        if sdk:
-            s["$schema"] = SDK_SCHEMA_URI
-        return s
+        s = copy.deepcopy(v.schema)
+        return _finish(s) if sdk else s
     if is_zod_shape(v):
-        s = zobject(v, unknowns).schema
-        if sdk:
-            s["$schema"] = SDK_SCHEMA_URI
-        return s
+        s = copy.deepcopy(zobject(v, unknowns).schema)
+        return _finish(s) if sdk else s
     if isinstance(v, dict):
         if not v and sdk:
             return {"type": "object", "properties": {}}
@@ -195,6 +224,7 @@ def _class_tools(ev: Evaluator, ctx: FileCtx):
 def extract_project(project: Project) -> list[dict]:
     tools: list[dict] = []
     for ctx in project.files:
+        DIALECT["v"] = getattr(ctx, "dialect", "zod3")
         ev = Evaluator(project, ctx)
         toks = ctx.toks
         consumed: list[tuple[int, int]] = []
