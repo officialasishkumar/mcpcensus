@@ -13,6 +13,17 @@ from pathlib import Path
 from . import lint, tokens
 from .lint import SERVER_BUDGETS
 
+# Corrections made after reading the source of the largest outliers. Each is
+# reported in RESULTS.md.
+HAND_CORRECTIONS = {
+    # generated catalog of Cloudflare API operations, searched through the code-mode
+    # `search` tool; these are not listed by tools/list
+    "cloudflare/mcp": {"drop_file_prefix": "src/generated/", "reason": "generated API catalog used by code-mode search, not MCP tools"},
+    # marketplace integrations load only when named in --integrations (none by default)
+    "google/mcp-security/server/secops-soar": {"drop_file_prefix": "server/secops-soar/secops_soar_mcp/marketplace/",
+                                               "reason": "integration tools load only when named in --integrations"},
+}
+
 READ_WORDS = {"get", "list", "search", "read", "find", "fetch", "query", "describe", "show", "view", "lookup", "count", "check", "status", "info"}
 
 
@@ -39,6 +50,9 @@ def load(out: Path):
     for x in (raw / "tools.jsonl").read_text().splitlines():
         if x.strip():
             t = json.loads(x)
+            hc = HAND_CORRECTIONS.get(t["server_id"])
+            if hc and t["_src"]["file"].startswith(hc["drop_file_prefix"]):
+                continue
             if _plausible_name(t["name"]):
                 tools[t["server_id"]].append(t)
     # a split monorepo's leftover group must not repeat tools counted in its packages
@@ -195,6 +209,9 @@ def main(out: Path):
             if " " in n:
                 bad_names["contains a space"] += 1
     T = len(all_tools)
+    resolved = [t for s in servers for t in tools[s["server_id"]] if not t.get("_unresolved")]
+    bad_schema = sum(1 for t in resolved if not isinstance(t.get("inputSchema"), dict) or t["inputSchema"].get("type") != "object")
+    S["schema_not_object_resolved"] = {"n": bad_schema, "of": len(resolved), "pct": _pct(bad_schema, len(resolved))}
     S["descriptions"] = {"missing": missing, "missing_pct": _pct(missing, T), "one_word": one_word, "one_word_pct": _pct(one_word, T),
                          "two_words": short, "over_500_tokens": long_, "over_500_tokens_pct": _pct(long_, T),
                          "longest": sorted(long_examples, reverse=True)[:10]}
@@ -205,21 +222,25 @@ def main(out: Path):
     S["servers_with_a_tool_missing_description"] = servers_no_desc
 
     # ---- collisions -------------------------------------------------------------
-    owners: dict[str, set] = defaultdict(set)
+    owners: dict[str, set] = defaultdict(set)  # tool name -> repositories (not packages of one repo)
     for s in servers:
         for t in tools[s["server_id"]]:
-            if not t.get("_unresolved") or "name" not in str(t.get("_unresolved")):
-                owners[t["name"]].add(s["server_id"])
+            owners[t["name"]].add(s["repo"])
     coll = sorted(((n, len(v)) for n, v in owners.items() if len(v) >= 2), key=lambda x: -x[1])
-    S["collisions"] = {"names_in_2plus_servers": len(coll), "tools_sharing_a_name": sum(c for _, c in coll),
-                       "servers_with_a_shared_name": len({sid for n, _ in coll for sid in owners[n]}),
+    S["collisions"] = {"names_in_2plus_repos": len(coll), "repos_with_a_shared_name": len({sid for n, _ in coll for sid in owners[n]}),
+                       "repos_measured": len({s["repo"] for s in servers}),
                        "top": coll[:30]}
     # among the 100 most-starred servers
-    top100 = [s["server_id"] for s in servers[:100]]
+    top_repos = []
+    for s in servers:
+        if s["repo"] not in top_repos:
+            top_repos.append(s["repo"])
+    top_repos = set(top_repos[:100])
     top_owner = defaultdict(set)
-    for sid in top100:
-        for t in tools[sid]:
-            top_owner[t["name"]].add(sid)
+    for s in servers:
+        if s["repo"] in top_repos:
+            for t in tools[s["server_id"]]:
+                top_owner[t["name"]].add(s["repo"])
     top_coll = sorted(((n, sorted(v)) for n, v in top_owner.items() if len(v) >= 2), key=lambda x: -len(x[1]))
     S["collisions_top100"] = {"names": len(top_coll), "servers_involved": len({x for _, v in top_coll for x in v}),
                               "examples": [(n, v[:6]) for n, v in top_coll[:15]]}
@@ -232,7 +253,7 @@ def main(out: Path):
     # ---- annotations --------------------------------------------------------------
     ann_any = 0
     by_lang = defaultdict(lambda: [0, 0])
-    destr = destr_none = 0
+    destr = destr_none = destr_none_mcpgo = 0
     destr_examples = []
     mcpgo_readlike_default_destructive = mcpgo_tools = 0
     servers_any_ann = 0
@@ -251,6 +272,8 @@ def main(out: Path):
                 destr += 1
                 if not has:
                     destr_none += 1
+                    if t.get("_src", {}).get("via") == "mcp-go":
+                        destr_none_mcpgo += 1
                     destr_examples.append((s["stars"], s["server_id"], t["name"]))
             if t.get("_src", {}).get("via") == "mcp-go":
                 mcpgo_tools += 1
@@ -263,6 +286,7 @@ def main(out: Path):
                         "by_language": {k: {"with": v[0], "tools": v[1], "pct": _pct(v[0], v[1])} for k, v in by_lang.items()},
                         "destructive_named_tools": destr, "destructive_named_without_hints": destr_none,
                         "destructive_named_without_hints_pct": _pct(destr_none, destr),
+                        "destructive_named_without_hints_mcp_go": destr_none_mcpgo,
                         "examples_top_starred": sorted(destr_examples, reverse=True)[:20],
                         "mcp_go_tools": mcpgo_tools, "mcp_go_readlike_left_at_default_destructive": mcpgo_readlike_default_destructive}
 
@@ -312,11 +336,38 @@ def main(out: Path):
     S["finding_counts"] = dict(sorted(codes.items()))
     S["servers_with_finding"] = dict(sorted(servers_with_code.items()))
 
+    # ---- segments ----------------------------------------------------------------------------
+    def seg(ss):
+        if not ss:
+            return {}
+        tk = [x["tokens"] for x in ss]
+        ts = [t for x in ss for t in tools[x["server_id"]]]
+        with_hint = sum(1 for t in ts if any(k in ((t.get("_explicit_annotations") if t.get("_src", {}).get("via") == "mcp-go" else t.get("annotations")) or {}) for k in lint.ANNOTATION_HINTS))
+        destr = [t for t in ts if lint.looks_destructive(t["name"])]
+        destr_none = sum(1 for t in destr if not any(k in ((t.get("_explicit_annotations") if t.get("_src", {}).get("via") == "mcp-go" else t.get("annotations")) or {}) for k in lint.ANNOTATION_HINTS))
+        params = [v for t in ts for v in ((t.get("inputSchema") or {}).get("properties") or {}).values() if isinstance(v, dict)] if True else []
+        p_nodesc = sum(1 for v in params if not (v.get("description") or "").strip())
+        return {"servers": len(ss), "tools": len(ts), "median_tools": statistics.median([x["tools"] for x in ss]),
+                "median_tokens": statistics.median(tk), "p90_tokens": round(_q(tk, .9)),
+                "over_10k_pct": _pct(sum(1 for x in tk if x > 10000), len(tk)),
+                "tools_with_hint_pct": _pct(with_hint, len(ts)),
+                "destructive_named_without_hints_pct": _pct(destr_none, len(destr)),
+                "params_without_description_pct": _pct(p_nodesc, len(params))}
+
+    S["segments"] = {
+        "vendor": seg([x for x in servers if "vendor" in x["sources"]]),
+        "stars>=1000": seg([x for x in servers if x["stars"] >= 1000]),
+        "registry": seg([x for x in servers if "registry" in x["sources"]]),
+        "all": seg(servers),
+    }
+    S["catalog_style_servers"] = [(x["server_id"], x["tools"], x["tokens"]) for x in servers if x["tools"] > 1000]
+
     # ---- named stacks ---------------------------------------------------------------------
     by_id = {s["server_id"]: s for s in servers}
     S["top_by_tokens"] = [(s["server_id"], s["stars"], s["tools"], s["tokens"]) for s in sorted(servers, key=lambda s: -s["tokens"])[:25]]
     S["top_by_stars"] = [(s["server_id"], s["stars"], s["tools"], s["tokens"], s["unresolved_tools"]) for s in servers[:40]]
     S["copies"] = copies[:50]
+    S["hand_corrections"] = {k: v["reason"] for k, v in HAND_CORRECTIONS.items()}
     (out / "summary.json").write_text(json.dumps(S, indent=1, default=str))
     print(json.dumps({k: S[k] for k in ("population", "tools_total", "tools_per_server", "tokens_per_server", "servers_over_budget",
                                            "descriptions", "parameters", "annotations", "instructions", "collisions")}, indent=1, default=str)[:6000])
