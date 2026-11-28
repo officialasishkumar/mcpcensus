@@ -276,15 +276,24 @@ def main(out: Path):
             for cat, m in lint.instruction_matches(d):
                 i = d.find(m)
                 ctx = d[max(0, i - 120): i + len(m) + 120].replace("\n", " ")
-                rows.append({"server_id": s["server_id"], "stars": s["stars"], "tool": t["name"], "category": cat, "match": m, "context": ctx,
+                own = {x["name"] for x in tools[s["server_id"]] if x["name"] != t["name"]}
+                window = d[max(0, i - 200): i + len(m) + 200]
+                refers_own = any(re.search(r"(?<![\w-])" + re.escape(n) + r"(?![\w-])", window) for n in own if len(n) > 3)
+                rows.append({"server_id": s["server_id"], "stars": s["stars"], "tool": t["name"], "category": cat, "match": m,
+                             "refers_to_own_tool": refers_own, "context": ctx,
                              "file": t.get("_src", {}).get("file"), "line": t.get("_src", {}).get("line"), "sha": s["sha"]})
                 cats[cat] += 1
                 servers_with[cat].add(s["server_id"])
     shout = sum(1 for t in all_tools if lint.SHOUT_RE.search(t.get("description") or ""))
-    S["instructions"] = {"matches_by_category": dict(cats), "servers_by_category": {k: len(v) for k, v in servers_with.items()},
+    tools_flagged = {(r["server_id"], r["tool"]) for r in rows}
+    tools_outside = {(r["server_id"], r["tool"]) for r in rows if not r["refers_to_own_tool"]}
+    S["instructions"] = {"tools_flagged": len(tools_flagged), "tools_flagged_pct": _pct(len(tools_flagged), T),
+                         "servers_flagged": len({x for x, _ in tools_flagged}),
+                         "tools_flagged_not_referring_to_own_tool": len(tools_outside),
+                         "matches_by_category": dict(cats), "servers_by_category": {k: len(v) for k, v in servers_with.items()},
                          "tools_with_shouted_words": shout, "tools_with_shouted_words_pct": _pct(shout, T)}
     with open(tables / "instruction_candidates.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["category", "server_id", "stars", "tool", "match", "context", "file", "line", "sha"])
+        w = csv.DictWriter(f, fieldnames=["category", "server_id", "stars", "tool", "match", "refers_to_own_tool", "context", "file", "line", "sha"])
         w.writeheader()
         for r in sorted(rows, key=lambda r: (r["category"], -r["stars"])):
             w.writerow(r)
