@@ -50,6 +50,7 @@ def fetch_registry(out: Path, use_cache=True) -> list[dict]:
             return [json.loads(line) for line in f]
     entries = []
     cursor = None
+    seen: set = set()
     while True:
         params = {"limit": 100, "version": "latest"}
         if cursor:
@@ -66,9 +67,13 @@ def fetch_registry(out: Path, use_cache=True) -> list[dict]:
         else:
             raise RuntimeError("registry unreachable")
         entries += data.get("servers", [])
-        cursor = (data.get("metadata") or {}).get("nextCursor")
-        if not cursor:
+        nxt = (data.get("metadata") or {}).get("nextCursor")
+        if not nxt or nxt == cursor or nxt in seen:
             break
+        seen.add(nxt)
+        cursor = nxt
+        if len(entries) % 2000 < 100:
+            log(f"registry: {len(entries)} entries")
         time.sleep(0.2)
     out.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(out, "wt") as f:

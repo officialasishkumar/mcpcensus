@@ -139,6 +139,7 @@ def _class_tools(ev: Evaluator, ctx: FileCtx):
         if end is None:
             continue
         fields: dict = {}
+        methods: set = set()
         k = j + 1
         unk: list = []
         ev.unknowns = unk
@@ -151,6 +152,8 @@ def _class_tools(ev: Evaluator, ctx: FileCtx):
             if tk.kind == "id" and tk.val in ("public", "protected", "private", "readonly", "static", "override", "declare", "abstract"):
                 k += 1
                 continue
+            if tk.kind == "id" and toks[k + 1].kind == "punct" and toks[k + 1].val in ("(", "<"):
+                methods.add(tk.val)
             if tk.kind == "id" and k + 1 < end:
                 nk = k + 1
                 if toks[nk].kind == "punct" and toks[nk].val in ("?", "!"):
@@ -164,6 +167,19 @@ def _class_tools(ev: Evaluator, ctx: FileCtx):
                     continue
             k += 1
         name = fields.get("name")
+        if not isinstance(name, str) and isinstance(fields.get("toolName"), str):
+            name = fields["toolName"]
+            fields["name"] = name
+        schema_methods = methods & set(SCHEMA_KEYS)
+        if isinstance(name, str) and name and "description" in fields and not any(s in fields for s in SCHEMA_KEYS) and schema_methods:
+            unk.append("inputSchema")
+            fields[sorted(schema_methods)[0]] = {}
+            tool = _from_object(fields, ev, ctx, line, unk, "class", require_schema=True)
+            if tool:
+                tool["inputSchema"] = {"type": "object"}
+                tool["_unresolved"] = sorted(set(unk))
+                out.append((j, end, tool))
+            continue
         if isinstance(name, str) and name and "description" in fields and any(s in fields for s in SCHEMA_KEYS):
             tool = _from_object(fields, ev, ctx, line, unk, "class", require_schema=True)
             if tool:

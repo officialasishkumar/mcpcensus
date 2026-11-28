@@ -14,7 +14,7 @@ JS_EXT = {".ts", ".tsx", ".mts", ".cts", ".js", ".mjs", ".cjs", ".jsx"}
 LANG_EXT = {".py": "py", ".go": "go", ".rs": "rs", **{e: "js" for e in JS_EXT}}
 OTHER_EXT = {".java": "java", ".kt": "kotlin", ".cs": "csharp", ".rb": "ruby", ".php": "php", ".swift": "swift"}
 MANIFESTS = ("package.json", "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "go.mod", "Cargo.toml",
-             "pom.xml", "build.gradle", "build.gradle.kts")
+             "pom.xml", "build.gradle", "build.gradle.kts", "wrangler.toml", "wrangler.jsonc", "wrangler.json")
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", "out", ".next", "coverage", "vendor", "__pycache__", ".venv", "venv",
              "test", "tests", "__tests__", "spec", "specs", "e2e", "examples", "example", "docs", "doc", "fixtures",
              "__fixtures__", "__mocks__", "mocks", "benchmark", "benchmarks", "bench", "scripts", "site-packages", ".github",
@@ -166,15 +166,44 @@ def extract_dir(root: str | Path, langs: set | None = None) -> dict:
     if "json" in by_lang:
         tools += [dict(t, _lang="json") for t in _json_tools(by_lang["json"])]
 
+    tools = [t for t in tools if _plausible_name(t.get("name"))]
     for t in tools:
         t["_package"] = package_root(Path(t["_src"]["file"]), manifest_dirs)
+    entry = {d for d in manifest_dirs if _is_entry_package(root / d)}
     return {
         "tools": tools,
+        "entry_packages": sorted(entry),
         "files": {k: len(v) for k, v in by_lang.items()},
         "other_languages": other_lang,
         "errors": errors,
         **detect_sdks(root),
     }
+
+
+def _plausible_name(n) -> bool:
+    return isinstance(n, str) and 0 < len(n) <= 200 and re.search(r"[A-Za-z]", n) is not None and "\n" not in n
+
+
+def _is_entry_package(d: Path) -> bool:
+    """Is this package something a user runs as a server (not a library)?"""
+    pj = read_text(d / "package.json")
+    if pj:
+        try:
+            data = json.loads(pj)
+            if data.get("bin"):
+                return True
+        except ValueError:
+            pass
+    pp = read_text(d / "pyproject.toml")
+    if pp and re.search(r"^\[(project\.scripts|tool\.poetry\.scripts)\]", pp, re.M):
+        return True
+    if any((d / w).exists() for w in ("wrangler.toml", "wrangler.jsonc", "wrangler.json")):
+        return True
+    if (d / "Cargo.toml").exists() and (d / "src" / "main.rs").exists():
+        return True
+    if (d / "go.mod").exists():
+        return True
+    return False
 
 
 def _json_tools(files: dict[str, str]) -> list[dict]:
@@ -206,8 +235,13 @@ def group_servers(result: dict, split_min: int = 3) -> list[dict]:
     by_pkg: dict[str, list[dict]] = {}
     for t in result["tools"]:
         by_pkg.setdefault(t["_package"], []).append(t)
-    if len(by_pkg) >= split_min:
-        groups = by_pkg
+    entries = set(result.get("entry_packages", []))
+    entry_with_tools = [p for p in by_pkg if p in entries and p != "."]
+    if len(entry_with_tools) >= split_min:
+        groups = {p: ts for p, ts in by_pkg.items() if p in entry_with_tools}
+        rest = [t for p, ts in by_pkg.items() if p not in entry_with_tools for t in ts]
+        if rest:
+            groups["."] = rest
     else:
         groups = {".": [t for ts in by_pkg.values() for t in ts]} if by_pkg else {}
     servers = []

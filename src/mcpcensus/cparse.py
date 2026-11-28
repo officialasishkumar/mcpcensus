@@ -758,6 +758,8 @@ class Evaluator:
             return name == "true"
         if self.ctx.lang == "js" and name in ("z", "zod"):
             return Namespace("z")
+        if self.ctx.lang == "go" and name in ("t", "tr", "T", "translate", "translator"):
+            return Namespace(name)  # translation helpers are usually function parameters
         cands = self.ctx.decls.get(name)
         target = None
         if cands:

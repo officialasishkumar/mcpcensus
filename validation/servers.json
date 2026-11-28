@@ -1,0 +1,167 @@
+[
+ {
+  "id": "filesystem",
+  "repo": "modelcontextprotocol/servers",
+  "subdir": "src/filesystem",
+  "sha": "f779c21cea825ec201820ac7acbbc107a6c1eabd",
+  "package": "npm:@modelcontextprotocol/server-filesystem@2.4.1",
+  "image": "node:22-slim",
+  "args": [
+   "npx",
+   "-y",
+   "@modelcontextprotocol/server-filesystem@2.4.1",
+   "/tmp"
+  ]
+ },
+ {
+  "id": "memory",
+  "repo": "modelcontextprotocol/servers",
+  "subdir": "src/memory",
+  "sha": "53afb97437da20225756908b0de1f1d4de766724",
+  "package": "npm:@modelcontextprotocol/server-memory@2.2.2",
+  "image": "node:22-slim",
+  "args": [
+   "npx",
+   "-y",
+   "@modelcontextprotocol/server-memory@2.2.2"
+  ]
+ },
+ {
+  "id": "sequential-thinking",
+  "repo": "modelcontextprotocol/servers",
+  "subdir": "src/sequentialthinking",
+  "sha": "a13c39e647d8c553501ffe4d3f5d9db9dcc534f7",
+  "package": "npm:@modelcontextprotocol/server-sequential-thinking@2.2.0",
+  "image": "node:22-slim",
+  "args": [
+   "npx",
+   "-y",
+   "@modelcontextprotocol/server-sequential-thinking@2.2.0"
+  ]
+ },
+ {
+  "id": "everything",
+  "repo": "modelcontextprotocol/servers",
+  "subdir": "src/everything",
+  "sha": "f779c21cea825ec201820ac7acbbc107a6c1eabd",
+  "package": "npm:@modelcontextprotocol/server-everything@2.4.0",
+  "image": "node:22-slim",
+  "args": [
+   "npx",
+   "-y",
+   "@modelcontextprotocol/server-everything@2.4.0",
+   "stdio"
+  ]
+ },
+ {
+  "id": "fetch",
+  "repo": "modelcontextprotocol/servers",
+  "subdir": "src/fetch",
+  "sha": "f1515d83c834e8b1910ee773389b05f994436a7b",
+  "package": "pypi:mcp-server-fetch==2026.11.27",
+  "image": "ghcr.io/astral-sh/uv:python3.12-bookworm-slim",
+  "args": [
+   "uvx",
+   "mcp-server-fetch==2026.11.27"
+  ]
+ },
+ {
+  "id": "git",
+  "repo": "modelcontextprotocol/servers",
+  "subdir": "src/git",
+  "sha": "f1515d83c834e8b1910ee773389b05f994436a7b",
+  "package": "pypi:mcp-server-git==2026.11.27",
+  "image": "ghcr.io/astral-sh/uv:python3.12-bookworm-slim",
+  "args": [
+   "uvx",
+   "mcp-server-git==2026.11.27"
+  ],
+  "env": {
+   "GIT_PYTHON_REFRESH": "quiet"
+  }
+ },
+ {
+  "id": "time",
+  "repo": "modelcontextprotocol/servers",
+  "subdir": "src/time",
+  "sha": "f1515d83c834e8b1910ee773389b05f994436a7b",
+  "package": "pypi:mcp-server-time==2026.11.27",
+  "image": "ghcr.io/astral-sh/uv:python3.12-bookworm-slim",
+  "args": [
+   "uvx",
+   "mcp-server-time==2026.11.27",
+   "--local-timezone",
+   "UTC"
+  ]
+ },
+ {
+  "id": "github",
+  "repo": "github/github-mcp-server",
+  "subdir": "",
+  "sha": "f0f676878c5fe6e06862bf6c4361fdf8f976ea48",
+  "package": "oci:ghcr.io/github/github-mcp-server:v2.3.0",
+  "image": "ghcr.io/github/github-mcp-server:v2.3.0",
+  "args": [
+   "stdio"
+  ],
+  "env": {
+   "GITHUB_PERSONAL_ACCESS_TOKEN": "placeholder-not-a-token",
+   "GITHUB_TOOLSETS": "all"
+  }
+ },
+ {
+  "id": "playwright",
+  "repo": "microsoft/playwright",
+  "subdir": "packages/playwright-core/src",
+  "sha": "8124fc39233c4c349b9dbebd4abc4103738eae81",
+  "package": "npm:@playwright/mcp@0.0.86 (playwright-core 1.66.0-alpha-2026-11-18)",
+  "image": "node:22-slim",
+  "args": [
+   "npx",
+   "-y",
+   "@playwright/mcp@0.0.86",
+   "--headless"
+  ]
+ },
+ {
+  "id": "chrome-devtools",
+  "repo": "ChromeDevTools/chrome-devtools-mcp",
+  "subdir": "",
+  "sha": "8dd516e3de26ee159a51dae2f3ed58db92ced72a",
+  "package": "npm:chrome-devtools-mcp@1.14.0",
+  "image": "node:22-slim",
+  "args": [
+   "npx",
+   "-y",
+   "chrome-devtools-mcp@1.14.0",
+   "--headless"
+  ]
+ },
+ {
+  "id": "context7",
+  "repo": "upstash/context7",
+  "subdir": "packages/mcp",
+  "sha": "f65b49389be58035d302d854a744f0fd329a1579",
+  "package": "npm:@upstash/context7-mcp@4.9.1",
+  "image": "node:22-slim",
+  "args": [
+   "npx",
+   "-y",
+   "@upstash/context7-mcp@4.9.1"
+  ]
+ },
+ {
+  "id": "azure-devops",
+  "repo": "microsoft/azure-devops-mcp",
+  "subdir": "",
+  "sha": "a8d7675a0fba54a6d221053414c3d565859eebd2",
+  "package": "npm:@azure-devops/mcp@2.11.1",
+  "image": "node:22-slim",
+  "args": [
+   "npx",
+   "-y",
+   "@azure-devops/mcp@2.11.1",
+   "example-org"
+  ]
+ }
+]

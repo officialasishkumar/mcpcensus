@@ -242,6 +242,17 @@ class PyProject:
             return {"additionalProperties": True, "type": "object"}, info
         if name in ("Any", "object", ""):
             return {}, info
+        if name in ("AnyUrl", "HttpUrl", "AnyHttpUrl", "FileUrl"):
+            s = {"format": "uri", "minLength": 1, "type": "string"}
+            if name == "HttpUrl":
+                s["maxLength"] = 2083
+            return s, info
+        if name in ("Path", "PurePath", "FilePath", "DirectoryPath"):
+            return {"format": "path", "type": "string"}, info
+        if name in ("UUID", "UUID4"):
+            return {"format": "uuid", "type": "string"}, info
+        if name in ("EmailStr",):
+            return {"format": "email", "type": "string"}, info
         if name in ("datetime",):
             return {"format": "date-time", "type": "string"}, info
         if name in ("date",):

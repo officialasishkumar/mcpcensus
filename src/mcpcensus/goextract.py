@@ -75,7 +75,7 @@ def _go_schema(v, unk):
             if not isinstance(k, str):
                 continue
             # jsonschema.Schema struct fields are capitalised; map keys are not
-            key = k if not re.match(r"^[A-Z]", k) else {"Ref": "$ref", "Defs": "$defs", "Schema": "$schema", "ID": "$id"}.get(k, k[0].lower() + k[1:])
+            key = k if not re.match(r"^[A-Z]", k) else {"Ref": "$ref", "Defs": "$defs", "Schema": "$schema", "ID": "$id", "Types": "type"}.get(k, k[0].lower() + k[1:])
             out[key] = _go_schema(x, unk)
         return out
     if isinstance(v, list):

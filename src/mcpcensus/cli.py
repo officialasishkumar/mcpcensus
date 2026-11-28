@@ -106,6 +106,8 @@ def cmd_census(a) -> int:
 def cmd_validate(a) -> int:
     from . import validate
 
+    if a.dump:
+        validate.run_dumps(Path(a.spec), Path(a.dumps), a.only.split(",") if a.only else None, a.force)
     return validate.main(Path(a.dumps), Path(a.cache), Path(a.out))
 
 
@@ -139,6 +141,10 @@ def main(argv=None) -> int:
     pc.set_defaults(fn=cmd_census)
 
     pv = sub.add_parser("validate", help="compare static extraction with live tools/list dumps")
+    pv.add_argument("--spec", default="validation/servers.json")
+    pv.add_argument("--dump", action="store_true", help="run servers in Docker to dump tools/list first (trusted servers only)")
+    pv.add_argument("--only", help="comma-separated spec ids")
+    pv.add_argument("--force", action="store_true", help="re-dump even if a dump exists")
     pv.add_argument("--dumps", default="results/validation/dumps")
     pv.add_argument("--cache", default=".cache")
     pv.add_argument("--out", default="results/validation")
