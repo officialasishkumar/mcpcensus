@@ -192,6 +192,7 @@ def extract_dir(root: str | Path, langs: set | None = None) -> dict:
     if "json" in by_lang:
         tools += [dict(t, _lang="json") for t in _json_tools(by_lang["json"])]
 
+    tools = [_jsonable_tool(t) for t in tools]
     tools = [t for t in tools if _plausible_name(t.get("name"))]
     for t in tools:
         t["_package"] = package_root(Path(t["_src"]["file"]), manifest_dirs)
@@ -251,6 +252,29 @@ def dialect_for(rel: Path, dialects: dict[str, str]) -> str:
         if str(p) in ("", "."):
             return dialects.get(".", "zod3")
         p = p.parent
+
+
+def _jsonable(v, bad: list):
+    if isinstance(v, dict):
+        return {str(k): _jsonable(x, bad) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [_jsonable(x, bad) for x in v]
+    if v is None or isinstance(v, (str, bool, int)):
+        return v
+    if isinstance(v, float):
+        return v if v == v and v not in (float("inf"), float("-inf")) else None
+    bad.append(type(v).__name__)
+    return None
+
+
+def _jsonable_tool(t: dict) -> dict:
+    bad: list = []
+    out = _jsonable(t, bad)
+    if bad:
+        out["_unresolved"] = sorted(set((out.get("_unresolved") or []) + ["non-literal"]))
+    if not isinstance(out.get("description"), str):
+        out["description"] = ""
+    return out
 
 
 def _plausible_name(n) -> bool:
