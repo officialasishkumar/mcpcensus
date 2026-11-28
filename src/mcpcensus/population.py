@@ -136,27 +136,31 @@ def vendor_repos() -> list[str]:
     return [ln.split("#")[0].strip() for ln in txt.splitlines() if ln.split("#")[0].strip()]
 
 
-META_FIELDS = """nameWithOwner stargazerCount isFork isArchived diskUsage pushedAt description
-  primaryLanguage { name } owner { login __typename } parent { nameWithOwner }
-  defaultBranchRef { name target { oid } } repositoryTopics(first: 20) { nodes { topic { name } } }"""
+META_FIELDS = """nameWithOwner stargazerCount isFork isArchived diskUsage pushedAt
+  primaryLanguage { name } owner { __typename } defaultBranchRef { target { oid } }"""
 
 
-def repo_metadata(gh: GitHub, repos: list[str]) -> dict[str, dict]:
-    out: dict[str, dict] = {}
-    for i in range(0, len(repos), 40):
-        chunk = repos[i: i + 40]
+def repo_metadata(gh: GitHub, repos: list[str], workers: int = 1) -> dict[str, dict]:
+    from concurrent.futures import ThreadPoolExecutor
+
+    step = 80
+    chunks = [repos[i: i + step] for i in range(0, len(repos), step)]
+
+    def one(chunk):
         parts = []
         for j, r in enumerate(chunk):
             o, n = r.split("/", 1)
             parts.append(f'r{j}: repository(owner: {json.dumps(o)}, name: {json.dumps(n)}) {{ {META_FIELDS} }}')
         data = gh.graphql("query { " + "\n".join(parts) + " rateLimit { remaining } }")
         d = data.get("data") or {}
-        for j, r in enumerate(chunk):
-            node = d.get(f"r{j}")
-            if node:
-                out[r.lower()] = node
-        if i and i % 400 == 0:
-            log(f"metadata {i}/{len(repos)}")
+        return {r.lower(): d[f"r{j}"] for j, r in enumerate(chunk) if d.get(f"r{j}")}
+
+    out: dict[str, dict] = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for k, res in enumerate(pool.map(one, chunks)):
+            out.update(res)
+            if k and k % 50 == 0:
+                log(f"metadata {k * step}/{len(repos)}")
     return out
 
 
@@ -200,11 +204,7 @@ def build(gh: GitHub, data_dir: Path, min_stars: int = 100, registry_min_stars: 
             "stars": m["stargazerCount"], "fork": m["isFork"], "archived": m["isArchived"],
             "disk_kb": m["diskUsage"], "pushed_at": m["pushedAt"], "owner_type": m["owner"]["__typename"],
             "language": (m.get("primaryLanguage") or {}).get("name"),
-            "parent": (m.get("parent") or {}).get("nameWithOwner"),
-            "branch": (m.get("defaultBranchRef") or {}).get("name"),
             "sha": ((m.get("defaultBranchRef") or {}).get("target") or {}).get("oid"),
-            "description": (m.get("description") or "")[:200],
-            "topics": [n["topic"]["name"] for n in (m.get("repositoryTopics") or {}).get("nodes", [])],
         })
     out = []
     for rec in final.values():
