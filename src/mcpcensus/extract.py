@@ -1,0 +1,231 @@
+"""Walk a source tree, run the per-language extractors, group tools into servers."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from pathlib import Path
+
+from . import goextract, jsextract, pyextract, rsextract
+from .cparse import FileCtx, Project
+
+JS_EXT = {".ts", ".tsx", ".mts", ".cts", ".js", ".mjs", ".cjs", ".jsx"}
+LANG_EXT = {".py": "py", ".go": "go", ".rs": "rs", **{e: "js" for e in JS_EXT}}
+OTHER_EXT = {".java": "java", ".kt": "kotlin", ".cs": "csharp", ".rb": "ruby", ".php": "php", ".swift": "swift"}
+MANIFESTS = ("package.json", "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "go.mod", "Cargo.toml",
+             "pom.xml", "build.gradle", "build.gradle.kts")
+SKIP_DIRS = {"node_modules", ".git", "dist", "build", "out", ".next", "coverage", "vendor", "__pycache__", ".venv", "venv",
+             "test", "tests", "__tests__", "spec", "specs", "e2e", "examples", "example", "docs", "doc", "fixtures",
+             "__fixtures__", "__mocks__", "mocks", "benchmark", "benchmarks", "bench", "scripts", "site-packages", ".github",
+             "target", "testdata", "playground", "samples", "sample", "demo", "demos", "evals", "eval", "website", "templates"}
+MAX_FILE_BYTES = 400_000
+MAX_FILES_PER_LANG = 4000
+
+SDK_PATTERNS = {
+    "js": re.compile(r'"(@modelcontextprotocol/(sdk|server)|fastmcp|mcp-framework|@mastra/mcp|mcp-use|xmcp|mcp-handler|@vercel/mcp-adapter|tmcp|@cloudflare/agents|agents|@hono/mcp)"'),
+    "py": re.compile(r'(?<![\w-])(mcp|fastmcp)(\[[\w,]+\])?\s*([<>=~!]=?|"|\'|$|,|\s)', re.M),
+    "go": re.compile(r"(mark3labs/mcp-go|modelcontextprotocol/go-sdk|metoro-io/mcp-golang|ThinkInAIXYZ/go-mcp)"),
+    "rs": re.compile(r"^\s*(rmcp|mcp-server|rust-mcp-sdk|mcp-core)\s*=", re.M),
+}
+
+
+def _skip_file(name: str) -> bool:
+    low = name.lower()
+    return (low.endswith((".d.ts", ".min.js", ".test.ts", ".spec.ts", ".test.js", ".spec.js", "_test.go", ".test.tsx", ".bundle.js"))
+            or low.startswith(("test_",)) or low.endswith("_test.py") or low == "conftest.py")
+
+
+def walk(root: Path):
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d.lower() not in SKIP_DIRS and not d.startswith("."))
+        for fn in sorted(filenames):
+            yield Path(dirpath) / fn
+
+
+def read_text(p: Path) -> str | None:
+    try:
+        if p.stat().st_size > MAX_FILE_BYTES:
+            return None
+        return p.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+
+
+def detect_sdks(root: Path) -> dict:
+    """Which MCP server SDKs the manifests under root depend on."""
+    found: dict[str, list[str]] = {}
+    others = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d.lower() not in SKIP_DIRS and not d.startswith(".")]
+        for fn in filenames:
+            if fn not in MANIFESTS and not fn.endswith(".csproj"):
+                continue
+            txt = read_text(Path(dirpath) / fn) or ""
+            rel = str((Path(dirpath) / fn).relative_to(root))
+            if fn == "package.json":
+                try:
+                    pj = json.loads(txt)
+                    deps = {**pj.get("dependencies", {}), **pj.get("devDependencies", {}), **pj.get("peerDependencies", {})}
+                    txt = json.dumps(list(deps))
+                except (ValueError, AttributeError):
+                    pass
+                m = SDK_PATTERNS["js"].search(txt)
+                if m:
+                    found.setdefault("js", []).append(m.group(1))
+            elif fn in ("pyproject.toml", "setup.py", "setup.cfg", "requirements.txt"):
+                m = SDK_PATTERNS["py"].search(txt)
+                if m:
+                    found.setdefault("py", []).append(m.group(1))
+            elif fn == "go.mod":
+                m = SDK_PATTERNS["go"].search(txt)
+                if m:
+                    found.setdefault("go", []).append(m.group(1))
+            elif fn == "Cargo.toml":
+                m = SDK_PATTERNS["rs"].search(txt)
+                if m:
+                    found.setdefault("rs", []).append(m.group(1))
+            elif re.search(r"modelcontextprotocol|ModelContextProtocol|spring-ai-mcp|mcp", txt, re.I):
+                others.append(rel)
+    return {"sdks": {k: sorted(set(v)) for k, v in found.items()}, "other_manifests": others[:20]}
+
+
+def package_root(rel: Path, manifest_dirs: set) -> str:
+    p = rel.parent
+    while True:
+        if str(p) in manifest_dirs:
+            return str(p)
+        if str(p) in ("", "."):
+            return "."
+        p = p.parent
+
+
+def extract_dir(root: str | Path, langs: set | None = None) -> dict:
+    """Extract every tool under ``root``. Returns a dict with ``tools`` (each
+    with ``_package``), ``languages`` and ``sdk`` detection."""
+    root = Path(root)
+    by_lang: dict[str, dict[str, str]] = {}
+    other_lang: dict[str, int] = {}
+    manifest_dirs = set()
+    for p in walk(root):
+        rel = p.relative_to(root)
+        if p.name in MANIFESTS:
+            manifest_dirs.add(str(rel.parent))
+        ext = p.suffix.lower()
+        lang = LANG_EXT.get(ext)
+        if lang is None:
+            if ext in OTHER_EXT:
+                other_lang[OTHER_EXT[ext]] = other_lang.get(OTHER_EXT[ext], 0) + 1
+            elif ext == ".json" and p.name not in ("package.json", "package-lock.json", "tsconfig.json") and "tool" in p.name.lower():
+                txt = read_text(p)
+                if txt:
+                    by_lang.setdefault("json", {})[str(rel)] = txt
+            continue
+        if langs and lang not in langs:
+            continue
+        if _skip_file(p.name):
+            continue
+        bucket = by_lang.setdefault(lang, {})
+        if len(bucket) >= MAX_FILES_PER_LANG:
+            continue
+        txt = read_text(p)
+        if txt is None:
+            continue
+        bucket[str(rel)] = txt
+
+    tools: list[dict] = []
+    errors: list[str] = []
+    if "js" in by_lang:
+        files = [FileCtx(path, src, "js") for path, src in by_lang["js"].items()
+                 if re.search(r"inputSchema|input_schema|\.tool\(|registerTool|addTool|parameters", src)]
+        # keep constant files too (enums/consts referenced by tool files)
+        names = {f.path for f in files}
+        for path, src in by_lang["js"].items():
+            if path not in names and re.search(r"\b(enum|const)\b", src) and len(src) < 150_000:
+                files.append(FileCtx(path, src, "js"))
+        if files:
+            try:
+                tools += [dict(t, _lang="js") for t in jsextract.extract_project(Project(files))]
+            except RecursionError as e:
+                errors.append(f"js: {e}")
+    if "py" in by_lang:
+        try:
+            tools += [dict(t, _lang="py") for t in pyextract.extract_project(by_lang["py"])]
+        except RecursionError as e:
+            errors.append(f"py: {e}")
+    if "go" in by_lang:
+        gosrc = by_lang["go"]
+        files = [FileCtx(path, src, "go") for path, src in gosrc.items() if "mcp" in src]
+        if files:
+            try:
+                tools += [dict(t, _lang="go") for t in goextract.extract_project(Project(files), gosrc)]
+            except RecursionError as e:
+                errors.append(f"go: {e}")
+    if "rs" in by_lang:
+        tools += [dict(t, _lang="rs") for t in rsextract.extract_project(by_lang["rs"])]
+    if "json" in by_lang:
+        tools += [dict(t, _lang="json") for t in _json_tools(by_lang["json"])]
+
+    for t in tools:
+        t["_package"] = package_root(Path(t["_src"]["file"]), manifest_dirs)
+    return {
+        "tools": tools,
+        "files": {k: len(v) for k, v in by_lang.items()},
+        "other_languages": other_lang,
+        "errors": errors,
+        **detect_sdks(root),
+    }
+
+
+def _json_tools(files: dict[str, str]) -> list[dict]:
+    out = []
+    for path, txt in files.items():
+        try:
+            data = json.loads(txt)
+        except ValueError:
+            continue
+        items = data.get("tools") if isinstance(data, dict) else data
+        if not isinstance(items, list):
+            continue
+        for i, t in enumerate(items):
+            if isinstance(t, dict) and isinstance(t.get("name"), str) and isinstance(t.get("inputSchema"), dict):
+                d = {k: t[k] for k in ("name", "description", "inputSchema", "annotations", "title") if k in t}
+                d["_src"] = {"file": path, "line": 0, "via": "json"}
+                out.append(d)
+    return out
+
+
+def _richness(t: dict) -> tuple:
+    return (not t.get("_unresolved"), len(t.get("description") or ""), len(json.dumps(t.get("inputSchema") or {})))
+
+
+def group_servers(result: dict, split_min: int = 3) -> list[dict]:
+    """Group extracted tools into servers. A repository is one server unless
+    it holds ``split_min`` or more packages that each define tools, in which
+    case each package is a server (monorepos such as the reference servers)."""
+    by_pkg: dict[str, list[dict]] = {}
+    for t in result["tools"]:
+        by_pkg.setdefault(t["_package"], []).append(t)
+    if len(by_pkg) >= split_min:
+        groups = by_pkg
+    else:
+        groups = {".": [t for ts in by_pkg.values() for t in ts]} if by_pkg else {}
+    servers = []
+    for pkg, ts in sorted(groups.items()):
+        best: dict[str, dict] = {}
+        dup = 0
+        for t in ts:
+            n = t["name"]
+            if n in best:
+                dup += 1
+                if _richness(t) > _richness(best[n]):
+                    best[n] = t
+            else:
+                best[n] = t
+        servers.append({"package": pkg, "tools": list(best.values()), "duplicate_definitions": dup})
+    return servers
+
+
+def clean_tool(t: dict) -> dict:
+    """Drop the extractor's private keys (those starting with '_')."""
+    return {k: v for k, v in t.items() if not k.startswith("_")}
