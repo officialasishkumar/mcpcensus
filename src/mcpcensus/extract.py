@@ -278,7 +278,10 @@ def _jsonable_tool(t: dict) -> dict:
 
 
 def _plausible_name(n) -> bool:
-    return isinstance(n, str) and 0 < len(n) <= 200 and re.search(r"[A-Za-z]", n) is not None and "\n" not in n
+    """Reject names that are extraction artefacts: empty, no letters, or
+    containing an unresolved template placeholder."""
+    return (isinstance(n, str) and 0 < len(n) <= 200 and re.search(r"[A-Za-z]", n) is not None and "\n" not in n
+            and "${" not in n and not re.search(r"\{[A-Za-z_?][\w.?]*\}", n))
 
 
 def _is_entry_package(d: Path) -> bool:
@@ -336,7 +339,8 @@ def group_servers(result: dict, split_min: int = 3) -> list[dict]:
     entry_with_tools = [p for p in by_pkg if p in entries and p != "."]
     if len(entry_with_tools) >= split_min:
         groups = {p: ts for p, ts in by_pkg.items() if p in entry_with_tools}
-        rest = [t for p, ts in by_pkg.items() if p not in entry_with_tools for t in ts]
+        named = {t["name"] for p in entry_with_tools for t in by_pkg[p]}
+        rest = [t for p, ts in by_pkg.items() if p not in entry_with_tools for t in ts if t["name"] not in named]
         if rest:
             groups["."] = rest
     else:

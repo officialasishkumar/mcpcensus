@@ -33,11 +33,32 @@ def _pct(a, b):
 def load(out: Path):
     raw = out / "raw"
     servers = [json.loads(x) for x in (raw / "servers.jsonl").read_text().splitlines() if x.strip()]
+    from .extract import _plausible_name
+
     tools = defaultdict(list)
     for x in (raw / "tools.jsonl").read_text().splitlines():
         if x.strip():
             t = json.loads(x)
-            tools[t["server_id"]].append(t)
+            if _plausible_name(t["name"]):
+                tools[t["server_id"]].append(t)
+    # a split monorepo's leftover group must not repeat tools counted in its packages
+    by_repo = defaultdict(list)
+    for s in servers:
+        by_repo[s["repo"]].append(s)
+    for repo, ss in by_repo.items():
+        if len(ss) > 1:
+            named = {t["name"] for s in ss if s["package"] != "." for t in tools[s["server_id"]]}
+            for s in ss:
+                if s["package"] == ".":
+                    tools[s["server_id"]] = [t for t in tools[s["server_id"]] if t["name"] not in named]
+    # recompute per-server numbers from the filtered tools
+    for s in servers:
+        ts = tools[s["server_id"]]
+        per = [tokens.count_tool(view(t)) for t in ts]
+        s["tools"], s["tokens"] = len(ts), sum(per)
+        s["max_tool_tokens"] = max(per) if per else 0
+        s["unresolved_tools"] = sum(1 for t in ts if t.get("_unresolved"))
+    servers = [s for s in servers if s["tools"] > 0]
     repos = [json.loads(x) for x in (raw / "repos.jsonl").read_text().splitlines() if x.strip()]
     pop = json.loads((raw / "population.json").read_text())
     return servers, tools, repos, pop
