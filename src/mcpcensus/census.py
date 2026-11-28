@@ -15,7 +15,7 @@ from . import lint, population, tokens
 from .extract import clean_tool, extract_dir, group_servers
 from .github import GitHub, log
 
-MAX_DISK_KB = 600_000
+LARGE_REPO_KB = 20_000  # above this, fetch only paths containing 'mcp'
 
 
 def write_population(rows: list[dict], path: Path):
@@ -42,6 +42,7 @@ def server_record(repo: dict, pkg: dict, ex: dict) -> dict:
         "server_id": repo["repo"] + ("" if pkg["package"] == "." else "/" + pkg["package"]),
         "stars": repo["stars"],
         "sources": repo["sources"],
+        "fetch_mode": repo.get("fetch_mode"),
         "owner_type": repo.get("owner_type"),
         "sha": repo["sha"],
         "languages": sorted({t.get("_lang") for t in tools}),
@@ -82,11 +83,14 @@ def run(cache: Path, out: Path, min_stars: int = 100, registry_min_stars: int = 
     log(f"{len(done)} already done, {len(todo)} remaining")
 
     def fetch(r):
-        if (r.get("disk_kb") or 0) > MAX_DISK_KB:
-            return r, None, "too-large"
         o, n = r["repo"].split("/", 1)
         try:
-            d = gh.fetch_source(o, n, r["sha"], cache / "src")
+            if (r.get("disk_kb") or 0) > LARGE_REPO_KB:
+                r["fetch_mode"] = "mcp-paths"
+                d = gh.fetch_mcp_paths(o, n, r["sha"], cache / "src")
+            else:
+                r["fetch_mode"] = "tarball"
+                d = gh.fetch_source(o, n, r["sha"], cache / "src")
         except Exception as e:  # noqa: BLE001
             return r, None, f"fetch-error:{type(e).__name__}"
         return r, d, None if d else "fetch-failed"
@@ -95,7 +99,7 @@ def run(cache: Path, out: Path, min_stars: int = 100, registry_min_stars: int = 
     with ThreadPoolExecutor(max_workers=workers) as pool, \
             open(status_file, "a") as st, open(raw / "servers.jsonl", "a") as sv, open(raw / "tools.jsonl", "a") as tl:
         for i, (r, d, err) in enumerate(pool.map(fetch, todo)):
-            status = {"repo": r["repo"], "stars": r["stars"], "sha": r["sha"], "status": err or "ok"}
+            status = {"repo": r["repo"], "stars": r["stars"], "sha": r["sha"], "status": err or "ok", "fetch_mode": r.get("fetch_mode")}
             if d is not None:
                 try:
                     ex = extract_dir(d)
@@ -103,7 +107,7 @@ def run(cache: Path, out: Path, min_stars: int = 100, registry_min_stars: int = 
                     ex = None
                     status["status"] = f"extract-error:{type(e).__name__}:{e}"[:200]
                 if ex is not None:
-                    status.update({"files": ex["files"], "sdks": ex["sdks"], "other_languages": ex["other_languages"],
+                    status.update({"files": ex["files"], "sdks": ex["sdks"], "dropped_non_server_tools": ex["dropped_non_server_tools"], "other_languages": ex["other_languages"],
                                    "other_manifests": ex["other_manifests"], "errors": ex["errors"]})
                     has_sdk = bool(ex["sdks"])
                     servers = group_servers(ex)

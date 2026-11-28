@@ -182,7 +182,8 @@ def tokenize(src: str, lang: str = "js") -> list[Tok]:
                 break
         else:
             i += 1
-    toks.append(Tok("eof", None, line, n))
+    for _ in range(8):  # padding so look-ahead never runs off the end
+        toks.append(Tok("eof", None, line, n))
     return toks
 
 
@@ -738,13 +739,13 @@ class Evaluator:
 
     # -- helpers
     def peek(self, i, v=None):
-        t = self.toks[i]
+        t = self.toks[min(i, len(self.toks) - 1)]
         if v is None:
             return t
         return t.kind == "punct" and t.val == v
 
     def is_id(self, i, v=None):
-        t = self.toks[i]
+        t = self.toks[min(i, len(self.toks) - 1)]
         return t.kind == "id" and (v is None or t.val == v)
 
     def sub(self, ctx: FileCtx) -> "Evaluator":

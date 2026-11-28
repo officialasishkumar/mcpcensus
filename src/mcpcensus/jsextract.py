@@ -224,6 +224,16 @@ def _class_tools(ev: Evaluator, ctx: FileCtx):
 def extract_project(project: Project) -> list[dict]:
     tools: list[dict] = []
     for ctx in project.files:
+        try:
+            tools += _extract_file(project, ctx)
+        except (IndexError, KeyError, TypeError, ValueError, AttributeError, RecursionError):
+            continue  # a construct the evaluator cannot follow; skip this file
+    return tools
+
+
+def _extract_file(project: Project, ctx) -> list[dict]:
+    tools: list[dict] = []
+    if True:
         DIALECT["v"] = getattr(ctx, "dialect", "zod3")
         ev = Evaluator(project, ctx)
         toks = ctx.toks

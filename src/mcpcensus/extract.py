@@ -30,6 +30,17 @@ SDK_PATTERNS = {
 }
 
 
+# Code that runs an MCP *server* (as opposed to a client, or an agent with its
+# own internal tools).
+SERVER_MARKERS = {
+    "js": re.compile(r"McpServer|@modelcontextprotocol/(?:sdk/server|server)\b|FastMCP|createMcpHandler|McpAgent|ListToolsRequestSchema|mcp-framework|from ['\"]xmcp|registerTool\("),
+    "py": re.compile(r"FastMCP|MCPServer|from mcp\.server|import mcp\.server|mcp\.server\.|\.list_tools\(\)"),
+    "go": re.compile(r"NewMCPServer|\.NewServer\(|\.AddTool\(|mcp-go/server"),
+    "rs": re.compile(r"ServerHandler|tool_router|#\[tool\b"),
+    "json": re.compile(r"inputSchema"),
+}
+
+
 def _skip_file(name: str) -> bool:
     low = name.lower()
     return (low.endswith((".d.ts", ".min.js", ".test.ts", ".spec.ts", ".test.js", ".spec.js", "_test.go", ".test.tsx", ".bundle.js"))
@@ -149,34 +160,51 @@ def extract_dir(root: str | Path, langs: set | None = None) -> dict:
         if files:
             try:
                 tools += [dict(t, _lang="js") for t in jsextract.extract_project(Project(files))]
-            except RecursionError as e:
-                errors.append(f"js: {e}")
+            except Exception as e:  # noqa: BLE001 - record and keep going
+                errors.append(f"js: {type(e).__name__}: {e}"[:200])
     if "py" in by_lang:
         try:
             tools += [dict(t, _lang="py") for t in pyextract.extract_project(by_lang["py"])]
-        except RecursionError as e:
-            errors.append(f"py: {e}")
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"py: {type(e).__name__}: {e}"[:200])
     if "go" in by_lang:
         gosrc = by_lang["go"]
         files = [FileCtx(path, src, "go") for path, src in gosrc.items() if "mcp" in src]
         if files:
             try:
                 tools += [dict(t, _lang="go") for t in goextract.extract_project(Project(files), gosrc)]
-            except RecursionError as e:
-                errors.append(f"go: {e}")
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"go: {type(e).__name__}: {e}"[:200])
     if "rs" in by_lang:
-        tools += [dict(t, _lang="rs") for t in rsextract.extract_project(by_lang["rs"])]
+        try:
+            tools += [dict(t, _lang="rs") for t in rsextract.extract_project(by_lang["rs"])]
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"rs: {type(e).__name__}: {e}"[:200])
     if "json" in by_lang:
         tools += [dict(t, _lang="json") for t in _json_tools(by_lang["json"])]
 
     tools = [t for t in tools if _plausible_name(t.get("name"))]
     for t in tools:
         t["_package"] = package_root(Path(t["_src"]["file"]), manifest_dirs)
+    # keep only tools that belong to MCP server code
+    server_pkgs = set()
+    text_of: dict[str, str] = {}
+    for lang, files in by_lang.items():
+        pat = SERVER_MARKERS.get(lang)
+        for path, src in files.items():
+            text_of[path] = src
+            if pat and pat.search(src):
+                server_pkgs.add(package_root(Path(path), manifest_dirs))
+    before = len(tools)
+    tools = [t for t in tools if server_pkgs and (t["_package"] in server_pkgs or "mcp" in text_of.get(t["_src"]["file"], "").lower())]
+    dropped = before - len(tools)
     entry = {d for d in manifest_dirs if _is_entry_package(root / d)}
     return {
         "tools": tools,
         "entry_packages": sorted(entry),
         "files": {k: len(v) for k, v in by_lang.items()},
+        "dropped_non_server_tools": dropped,
+        "server_packages": sorted(server_pkgs),
         "other_languages": other_lang,
         "errors": errors,
         **detect_sdks(root),

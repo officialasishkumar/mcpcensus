@@ -99,7 +99,10 @@ def cmd_census(a) -> int:
     elif a.action == "analyze":
         from . import analyze
 
+        from . import report
+
         analyze.main(Path(a.out))
+        report.render(Path(a.out))
     return 0
 
 

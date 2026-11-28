@@ -162,3 +162,66 @@ class GitHub:
         shutil.rmtree(dest, ignore_errors=True)
         tmp.rename(dest)
         return dest
+
+
+    def fetch_mcp_paths(self, owner: str, repo: str, sha: str, dest_root: str | Path, max_files: int = 800) -> Path | None:
+        """For large repositories: list the git tree and download only source
+        files under a path containing "mcp", plus the manifests of their
+        ancestor directories. Returns the directory, or None."""
+        dest = Path(dest_root) / f"{owner}__{repo}" / (sha[:12] + "-mcp")
+        if (dest / ".mcpcensus-complete").exists():
+            return dest
+        tree = self.get(f"/repos/{owner}/{repo}/git/trees/{sha}", {"recursive": "1"})
+        if "tree" not in tree:
+            return None
+        blobs = {e["path"]: e.get("size", 0) for e in tree["tree"] if e.get("type") == "blob"}
+        chosen = []
+        for path, size in blobs.items():
+            parts = PurePosixPath(path).parts
+            if size > KEEP_MAX_BYTES or any(p.lower() in SKIP_DIRS or p.startswith(".") for p in parts[:-1]):
+                continue
+            ext = PurePosixPath(path).suffix.lower()
+            if (ext in LANG_EXT or ext in OTHER_EXT) and "mcp" in path.lower():
+                chosen.append(path)
+        if not chosen:
+            dest.mkdir(parents=True, exist_ok=True)
+            (dest / ".mcpcensus-complete").write_text(json.dumps({"files": 0, "mode": "mcp-paths"}))
+            return dest
+        chosen = sorted(chosen)[:max_files]
+        dirs = {str(PurePosixPath(p).parent) for p in chosen}
+        anc = set()
+        for d in dirs:
+            q = PurePosixPath(d)
+            while True:
+                anc.add("" if str(q) == "." else str(q))
+                if str(q) in (".", ""):
+                    break
+                q = q.parent
+        for d in anc:
+            for m in MANIFESTS:
+                path = f"{d}/{m}" if d else m
+                if path in blobs:
+                    chosen.append(path)
+        tmp = dest.with_name(dest.name + ".tmp")
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True)
+
+        def get_raw(path):
+            url = f"https://raw.githubusercontent.com/{owner}/{repo}/{sha}/" + urllib.parse.quote(path)
+            try:
+                with self._open(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
+                    data = r.read(KEEP_MAX_BYTES + 1)
+            except Exception:  # noqa: BLE001 - a missing file is not fatal
+                return
+            out = tmp.joinpath(*PurePosixPath(path).parts)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(data)
+
+        from concurrent.futures import ThreadPoolExecutor
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            list(pool.map(get_raw, chosen))
+        (tmp / ".mcpcensus-complete").write_text(json.dumps({"owner": owner, "repo": repo, "sha": sha, "files": len(chosen), "mode": "mcp-paths"}))
+        shutil.rmtree(dest, ignore_errors=True)
+        tmp.rename(dest)
+        return dest
