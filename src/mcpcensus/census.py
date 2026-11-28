@@ -144,3 +144,31 @@ def run(cache: Path, out: Path, min_stars: int = 100, registry_min_stars: int = 
             if i % 20 == 0:
                 log(f"[{i + 1}/{len(todo)}] {r['repo']} -> {status['status']} ({time.time() - t0:.0f}s, api calls {gh.calls})")
     log("census run complete")
+
+
+def reextract(cache: Path, out: Path, repos: list[str]):
+    """Re-run extraction for some repositories from the source cache (after an
+    extractor fix) and replace their lines in results/raw/*.jsonl."""
+    raw = out / "raw"
+    pop = {r["repo"]: r for r in json.loads((raw / "population.json").read_text())}
+    status = [json.loads(x) for x in (raw / "repos.jsonl").read_text().splitlines()]
+    servers = [json.loads(x) for x in (raw / "servers.jsonl").read_text().splitlines()]
+    tools = [json.loads(x) for x in (raw / "tools.jsonl").read_text().splitlines()]
+    target = set(repos)
+    servers = [s for s in servers if s["repo"] not in target]
+    tools = [t for t in tools if "/".join(t["server_id"].split("/")[:2]) not in target]
+    for st in status:
+        if st["repo"] not in target:
+            continue
+        r = dict(pop[st["repo"]], fetch_mode=st.get("fetch_mode"))
+        o, n = r["repo"].split("/", 1)
+        base = cache / "src" / f"{o}__{n}"
+        d = base / (r["sha"][:12] + ("-mcp" if r["fetch_mode"] == "mcp-paths" else ""))
+        ex = extract_dir(d)
+        for pkg in group_servers(ex):
+            rec = server_record(r, pkg, ex)
+            servers.append(rec)
+            tools += [{"server_id": rec["server_id"], "stars": r["stars"], **t} for t in pkg["tools"]]
+        log(f"re-extracted {r['repo']}")
+    (raw / "servers.jsonl").write_text("".join(json.dumps(s) + "\n" for s in servers))
+    (raw / "tools.jsonl").write_text("".join(json.dumps(t) + "\n" for t in tools))

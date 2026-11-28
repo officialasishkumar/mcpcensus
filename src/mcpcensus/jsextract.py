@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from .cparse import BudgetExceeded, Evaluator, FileCtx, Func, Project, Unknown, Zod, is_zod_shape, to_json, zobject
 
 FILE_BUDGET = 200_000  # parse_expr calls per file before giving up on it
@@ -137,6 +139,14 @@ def _from_object(obj: dict, ev, ctx, line, unk, how, require_schema=True):
     name = obj.get("name")
     if not isinstance(name, str) or not name:
         return None
+    # Toolkits such as paypal/agent-toolkit keep a display label in `name` and
+    # register the MCP tool under `method`.
+    method = obj.get("method")
+    if " " in name and isinstance(method, str) and re.fullmatch(r"[A-Za-z_][\w.-]*", method):
+        obj = dict(obj, name=method, title=obj.get("title") or name)
+        name = method
+    if how == "object" and (re.search(r"\s", name) or "uriTemplate" in obj or "uri" in obj):
+        return None  # display labels and MCP resources, not tool names
     sk = next((k for k in SCHEMA_KEYS if k in obj), None)
     if sk is None and require_schema:
         return None

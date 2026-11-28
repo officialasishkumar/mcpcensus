@@ -106,3 +106,19 @@ def test_no_code_is_executed(tmp_path):
     assert [t["name"] for t in ex["tools"]] == ["hello"]
     assert not marker.exists()
     json.dumps(ex["tools"])  # serialisable
+
+
+def test_parameters_shadow_module_constants():
+    src = '''
+const name = "wrong_name";
+const description = "Top-level description.";
+function register(server, name, title) {
+  server.registerTool(name, { title, description }, async () => ({}));
+}
+server.registerTool("right_name", { description }, async () => ({}));
+'''
+    tools = js_extract(Project([FileCtx("a.ts", src)]))
+    names = [t["name"] for t in tools]
+    assert "wrong_name" not in names  # `name` is a parameter there, not the constant
+    assert names == ["right_name"]
+    assert tools[0]["description"] == "Top-level description."

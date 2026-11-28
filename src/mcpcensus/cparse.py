@@ -775,6 +775,8 @@ class Evaluator:
             return Namespace(name)  # translation helpers are usually function parameters
         if name in self.scope:
             return self.scope[name]
+        if self.ctx.lang == "js" and at < len(self.toks) and self._is_param(name, at):
+            return Unknown(f"param:{name}")
         cands = self.ctx.decls.get(name)
         target = None
         if cands:
@@ -819,6 +821,39 @@ class Evaluator:
             self.resolving.discard(key)
         self.cache[key] = val
         return val
+
+    def _is_param(self, name: str, at: int) -> bool:
+        """Is ``name`` a parameter of a function that encloses token ``at``?"""
+        toks, bm = self.toks, self.bm
+        j = at
+        for _ in range(40):
+            o = enclosing_open(toks, bm, j, "{")
+            if o is None:
+                return False
+            k = o - 1
+            if toks[k].kind == "punct" and toks[k].val == "=>":
+                k -= 1
+                if toks[k].kind == "id":
+                    if toks[k].val == name:
+                        return True
+                    j = o
+                    continue
+            # skip a return type annotation: ... ) : Type {
+            m = k
+            while m > 0 and m > k - 40 and not (toks[m].kind == "punct" and toks[m].val == ")"):
+                if toks[m].kind == "punct" and toks[m].val in (";", "{", "}", "="):
+                    break
+                m -= 1
+            is_body = m == k or (toks[m + 1].kind == "punct" and toks[m + 1].val == ":")
+            if is_body and toks[m].kind == "punct" and toks[m].val == ")" and m in bm:
+                po = bm[m]
+                if any(t.kind == "id" and t.val == name for t in toks[po + 1: m]):
+                    # ensure it is a function, not `if (...) {` / `for (...) {`
+                    prev = toks[po - 1]
+                    if not (prev.kind == "id" and prev.val in ("if", "for", "while", "switch", "catch", "with")):
+                        return True
+            j = o
+        return False
 
     def parse_enum(self, i: int):
         end = self.bm.get(i)
