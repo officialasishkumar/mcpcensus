@@ -375,10 +375,10 @@
    "uninstall_pwa"
   ],
   "live_tokens": 6922,
-  "static_tokens": 12667,
-  "token_ratio": 1.83,
+  "static_tokens": 12725,
+  "token_ratio": 1.8383,
   "matched_live_tokens": 6922,
-  "matched_static_tokens": 6283,
+  "matched_static_tokens": 6257,
   "desc_equal": 27,
   "params_equal": 3,
   "per_tool": [
@@ -405,7 +405,7 @@
    },
    {
     "name": "emulate",
-    "static": 534,
+    "static": 508,
     "live": 577,
     "desc_equal": true,
     "params_equal": false

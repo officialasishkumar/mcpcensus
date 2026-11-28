@@ -709,11 +709,16 @@ class FileCtx:
         return j
 
 
+class BudgetExceeded(Exception):
+    """Too much evaluation work for one file; the file is skipped."""
+
+
 class Project:
     """All files of one package, for cross-file constant lookup."""
 
     def __init__(self, files: list[FileCtx]):
         self.files = files
+        self.budget = [0, 10**9]  # [used, limit] of parse_expr calls
         self.global_decls: dict[str, list[tuple[FileCtx, int, int, str]]] = {}
         for f in files:
             for name, lst in f.decls.items():
@@ -734,8 +739,9 @@ class Evaluator:
         self.resolving: set = set()
         self.depth = 0
         self.scope: dict = {}
-        self.cache: dict = getattr(project, "_cache", None) or {}
-        project._cache = self.cache
+        if getattr(project, "_cache", None) is None:
+            project._cache = {}
+        self.cache: dict = project._cache
 
     # -- helpers
     def peek(self, i, v=None):
@@ -882,6 +888,10 @@ class Evaluator:
     def parse_expr(self, i: int) -> tuple[object, int]:
         if self.depth > MAX_DEPTH:
             return Unknown("depth"), i + 1
+        b = self.project.budget
+        b[0] += 1
+        if b[0] > b[1]:
+            raise BudgetExceeded()
         self.depth += 1
         try:
             return self._expr(i)
@@ -937,6 +947,29 @@ class Evaluator:
         v, j = self._ternary(i)
         return v, j
 
+    STMT_WORDS = {"const", "let", "var", "export", "function", "return", "if", "for", "while", "import", "class", "async", "await", "type", "interface"}
+
+    def _skip_expr(self, j: int) -> int:
+        """Index just past the expression starting at j, found by scanning
+        tokens (no evaluation)."""
+        toks = self.toks
+        start_line = toks[j].line
+        first = True
+        while toks[j].kind != "eof":
+            t = toks[j]
+            if t.kind == "punct":
+                if t.val in ("(", "[", "{") and j in self.bm:
+                    j = self.bm[j] + 1
+                    first = False
+                    continue
+                if t.val in (",", ")", "]", "}", ";"):
+                    return j
+            elif t.kind == "id" and not first and t.line > start_line and t.val in self.STMT_WORDS:
+                return j
+            first = False
+            j += 1
+        return j
+
     def _param_names(self, open_idx: int) -> list:
         """Names of simple parameters in a parameter list at '('."""
         end = self.bm.get(open_idx, open_idx)
@@ -977,9 +1010,7 @@ class Evaluator:
         if self.peek(j, "{") and j in self.bm:
             return self._func(start, params, j), self.bm[j] + 1
         # expression body: skip over it; it is evaluated only when called
-        saved = len(self.unknowns)
-        _, k = self.parse_expr(j)
-        del self.unknowns[saved:]
+        k = self._skip_expr(j)
         body = j + 1 if self.peek(j, "(") and j in self.bm and self.peek(j + 1, "{") else j
         return Func(start, params, body, self.ctx), k
 

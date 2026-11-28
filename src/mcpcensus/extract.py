@@ -41,6 +41,11 @@ SERVER_MARKERS = {
 }
 
 
+JS_TOOL_HINT = re.compile(r"inputSchema|input_schema|\.tool\(|registerTool|addTool|parameters\s*:|argsShape|toolName")
+IDENT_RE = re.compile(r"[A-Za-z_$][\w$]{2,}")
+DECL_RE = re.compile(r"^\s*(?:export\s+)?(?:declare\s+)?(?:const|let|var|enum|function|async\s+function)\s+([A-Za-z_$][\w$]*)", re.M)
+
+
 def _skip_file(name: str) -> bool:
     low = name.lower()
     return (low.endswith((".d.ts", ".min.js", ".test.ts", ".spec.ts", ".test.js", ".spec.js", "_test.go", ".test.tsx", ".bundle.js"))
@@ -147,12 +152,16 @@ def extract_dir(root: str | Path, langs: set | None = None) -> dict:
     tools: list[dict] = []
     errors: list[str] = []
     if "js" in by_lang:
-        files = [FileCtx(path, src, "js") for path, src in by_lang["js"].items()
-                 if re.search(r"inputSchema|input_schema|\.tool\(|registerTool|addTool|parameters", src)]
-        # keep constant files too (enums/consts referenced by tool files)
-        names = {f.path for f in files}
+        tool_files = {path: src for path, src in by_lang["js"].items() if JS_TOOL_HINT.search(src)}
+        used = set()
+        for src in tool_files.values():
+            used |= set(IDENT_RE.findall(src))
+        files = [FileCtx(path, src, "js") for path, src in tool_files.items()]
+        # also parse files that declare a name the tool files use (constants, enums, helpers)
         for path, src in by_lang["js"].items():
-            if path not in names and re.search(r"\b(enum|const)\b", src) and len(src) < 150_000:
+            if path in tool_files or len(src) > 150_000:
+                continue
+            if any(m in used for m in DECL_RE.findall(src)):
                 files.append(FileCtx(path, src, "js"))
         dialects = _js_dialects(root, manifest_dirs)
         for f in files:

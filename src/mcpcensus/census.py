@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import lint, population, tokens
-from .extract import clean_tool, extract_dir, group_servers
+from .extract import clean_tool, detect_sdks, extract_dir, group_servers
 from .github import GitHub, log
 
 LARGE_REPO_KB = 20_000  # above this, fetch only paths containing 'mcp'
@@ -102,7 +102,9 @@ def run(cache: Path, out: Path, min_stars: int = 100, registry_min_stars: int = 
             status = {"repo": r["repo"], "stars": r["stars"], "sha": r["sha"], "status": err or "ok", "fetch_mode": r.get("fetch_mode")}
             if d is not None:
                 try:
-                    ex = extract_dir(d)
+                    ex = extract_dir(d) if detect_sdks(d)["sdks"] else None
+                    if ex is None:
+                        status["status"] = "no-mcp-sdk"
                 except Exception as e:  # noqa: BLE001 - keep going, record it
                     ex = None
                     status["status"] = f"extract-error:{type(e).__name__}:{e}"[:200]

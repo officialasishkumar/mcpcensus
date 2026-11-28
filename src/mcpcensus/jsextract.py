@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from .cparse import Evaluator, FileCtx, Func, Project, Unknown, Zod, is_zod_shape, to_json, zobject
+from .cparse import BudgetExceeded, Evaluator, FileCtx, Func, Project, Unknown, Zod, is_zod_shape, to_json, zobject
+
+FILE_BUDGET = 200_000  # parse_expr calls per file before giving up on it
 
 SDK_SCHEMA_URI = "http://json-schema.org/draft-07/schema#"
 SCHEMA_KEYS = ("inputSchema", "input_schema", "parameters", "argsSchema", "argsShape", "schema", "inputShape")
@@ -224,9 +226,10 @@ def _class_tools(ev: Evaluator, ctx: FileCtx):
 def extract_project(project: Project) -> list[dict]:
     tools: list[dict] = []
     for ctx in project.files:
+        project.budget[:] = [0, FILE_BUDGET]
         try:
             tools += _extract_file(project, ctx)
-        except (IndexError, KeyError, TypeError, ValueError, AttributeError, RecursionError):
+        except (IndexError, KeyError, TypeError, ValueError, AttributeError, RecursionError, BudgetExceeded):
             continue  # a construct the evaluator cannot follow; skip this file
     return tools
 

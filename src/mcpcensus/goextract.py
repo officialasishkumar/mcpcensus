@@ -252,8 +252,19 @@ def _handler_input_type(src: str, fn: str) -> str | None:
 
 def extract_project(project: Project, sources: dict[str, str]) -> list[dict]:
     tools = []
-    structs = None
+    structs_box: list = [None]
     for ctx in project.files:
+        project.budget[:] = [0, 200_000]
+        try:
+            tools += _extract_go_file(project, ctx, sources, structs_box)
+        except Exception:  # noqa: BLE001 - includes BudgetExceeded; skip the file
+            continue
+    return tools
+
+
+def _extract_go_file(project, ctx, sources, structs_box):
+    tools = []
+    if True:
         toks = ctx.toks
         ev = Evaluator(project, ctx)
         for i, t in enumerate(toks):
@@ -300,9 +311,9 @@ def extract_project(project: Project, sources: dict[str, str]) -> list[dict]:
                         unk.append("inputSchema")
                 if schema is None:
                     # infer from the handler: next function-ish argument after the literal
-                    if structs is None:
-                        structs = _struct_index(sources)
-                    schema = _infer_from_handler(ctx, ev, end, structs, sources, unk)
+                    if structs_box[0] is None:
+                        structs_box[0] = _struct_index(sources)
+                    schema = _infer_from_handler(ctx, ev, end, structs_box[0], sources, unk)
                 ann = None
                 if isinstance(fields.get("Annotations"), dict):
                     ann = {ANN_FIELDS[k]: v for k, v in fields["Annotations"].items() if k in ANN_FIELDS and isinstance(v, (bool, str))}
